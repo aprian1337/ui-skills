@@ -13,6 +13,7 @@ const scan = path.join(root, "skills/check-ui/scripts/scan-source.mjs");
 const capture = path.join(root, "skills/find-ui-references/scripts/capture-reference.mjs");
 const render = path.join(root, "skills/make-ui-images/scripts/render-object.mjs");
 const findImages = path.join(root, "skills/make-ui-images/scripts/find-images.mjs");
+const library = path.join(root, "skills/find-ui-references/scripts/library.mjs");
 const slop = path.join(root, "tests/fixtures/slop.html");
 const tide = path.join(root, "examples/tide-table");
 const temp = () => mkdtempSync(path.join(os.tmpdir(), "ui-skills-"));
@@ -59,11 +60,19 @@ test("the example page passes", async () => {
 });
 
 test("the before and after pages differ the way the README says", async () => {
-  const pages = ["coffee-landing", "gym-dashboard"].flatMap((name) => ["without", "with"].map((kind) => [name, kind]));
+  const pages = ["coffee-landing", "gym-dashboard", "barber-booking", "plant-shop"].flatMap((name) => ["without", "with"].map((kind) => [name, kind]));
   await Promise.all(pages.map(async ([name, kind]) => {
     const file = path.join(root, "examples/before-after", name, `${kind}.html`);
     const { stdout } = await run(check, [file, "--json", "--widths", "390,1440", "--themes", "light"], temp());
     assert.equal(JSON.parse(stdout).pass, kind === "with", `${name}/${kind}: ${stdout}`);
+  }));
+});
+
+test("the pages made with the library pass", async () => {
+  await Promise.all(readdirSync(path.join(root, "examples/library"), { withFileTypes: true }).filter((e) => e.isDirectory()).map(async ({ name }) => {
+    const cwd = path.join(root, "examples/library", name);
+    const { code, stdout } = await run(check, ["index.html", "--json", "--widths", "390,1440", "--themes", "light"], cwd);
+    assert.equal(code, 0, `${name}: ${stdout}`);
   }));
 });
 
@@ -159,4 +168,66 @@ test("every skill has valid front matter and working links", () => {
   }
   const copies = ["check-ui", "find-ui-references", "make-ui-images"].map((s) => readFileSync(path.join(root, `skills/${s}/scripts/browser.mjs`), "utf8"));
   assert.equal(new Set(copies).size, 1, "the copies of browser.mjs differ");
+});
+
+test("every reference in the library is complete and has a source", () => {
+  const load = (set) => JSON.parse(readFileSync(path.join(root, `skills/find-ui-references/library/${set}.json`), "utf8"));
+  const [worlds, products, compositions, fonts, kinds, twists] = ["worlds", "products", "compositions", "fonts", "kinds", "twists"].map(load);
+  assert.ok(worlds.length >= 100 && products.length >= 40);
+  const ids = [...worlds, ...products, ...compositions, ...fonts, ...kinds, ...twists].map((item) => item.id);
+  assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], "ids are used twice");
+  for (const item of [...worlds, ...products]) {
+    for (const [name, hex] of Object.entries(item.colors)) assert.match(hex, /^#[0-9a-f]{6}$/, `${item.id}: ${name}`);
+    assert.ok(item.tags.length >= 3 && item.source, item.id);
+  }
+  for (const w of worlds) {
+    assert.ok(Object.keys(w.colors).length >= 3, `${w.id}: colors`);
+    assert.match(w.source, /^https:\/\//, w.id);
+    for (const field of ["look", "build", "type", "motion", "family"]) assert.ok(w[field], `${w.id}: ${field}`);
+  }
+  for (const p of products) assert.match(p.source, /^@?[\w./-]+@\d+\.\d+\.\d+/, `${p.id}: no pinned package`);
+  for (const k of kinds) {
+    for (const id of k.worlds) assert.ok(worlds.some((w) => w.id === id), `${k.id}: no world ${id}`);
+    for (const id of k.products) assert.ok(products.some((p) => p.id === id), `${k.id}: no product ${id}`);
+  }
+});
+
+test("a brief knows the product and gives different directions, every time", async () => {
+  const kinds = { "booking app for a barbershop": "barbershop", "plant shop": "plants", "podcast player": "podcast", "personal budget tracker": "budget", "rooms to rent for students": "real-estate", "dental clinic front desk": "clinic", "restaurant menu": "restaurant", "train times": "transport" };
+  await Promise.all(Object.entries(kinds).map(async ([request, kind]) => {
+    const cwd = temp();
+    const seen = new Set();
+    for (let round = 0; round < 6; round++) {
+      const { code, stdout, stderr } = await run(library, ["brief", request, "--json", "--seed", `${request}${round}`], cwd);
+      assert.equal(code, 0, stderr);
+      const brief = JSON.parse(stdout);
+      assert.equal(brief.kind.id, kind, request);
+      assert.equal(brief.directions.length, 3);
+      assert.equal(new Set(brief.directions.map((d) => d.world.family)).size, 3, `${request}: same family twice`);
+      const hues = brief.directions.map((d) => d.colors.hue).filter((h) => h !== null);
+      for (const [i, a] of hues.entries()) for (const b of hues.slice(i + 1)) {
+        assert.ok(Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) >= 40, `${request}: two directions share a color`);
+      }
+      for (const d of brief.directions) {
+        assert.ok(!seen.has(d.world.id), `${request}: ${d.world.id} came back`);
+        seen.add(d.world.id);
+        assert.ok(d.colors.ratio >= 4.5, `${request}: ${d.world.id} has unreadable text`);
+      }
+    }
+  }));
+});
+
+test("the library answers in words and repeats a brief from its seed", async () => {
+  const cwd = temp();
+  const again = () => run(library, ["brief", "bakery", "--seed", "x", "--log", "none"], cwd);
+  const [one, two] = [await again(), await again()];
+  assert.equal(one.stdout, two.stdout);
+  assert.match(one.stdout, /What everybody does, so not this/);
+  assert.ok(!existsSync(path.join(cwd, ".ui")));
+  const search = await run(library, ["search", "waiting in line", "--in", "worlds"], cwd);
+  assert.equal(search.code, 0);
+  const shown = await run(library, ["show", "sbb"], cwd);
+  assert.match(shown.stdout, /npmjs\.com\/package\/@sbb-esta\/lyne-design-tokens\/v\//);
+  assert.equal((await run(library, ["show", "nothing-here"], cwd)).code, 2);
+  assert.equal((await run(library, ["search", "x", "--in", "recipes"], cwd)).code, 2);
 });

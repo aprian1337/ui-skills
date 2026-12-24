@@ -3,7 +3,9 @@
 //
 //   node render-object.mjs object.mjs --out assets/object.webp [--width 1200] [--turn 30] [--tilt 18] [--sheet]
 //
-// The module's default export gets { THREE, addons, make } and returns a THREE.Object3D. See assets/object.example.mjs.
+// The module's default export gets { THREE, make, load, options } and returns a THREE.Object3D. See assets/object.example.mjs.
+// --frame 40 makes 40 of the object's units fill the picture and skips the cutting, so that several objects or states keep
+// their relative size and place. --set seat=#0a5,open=1 is passed to the module as `options`.
 // --sheet also writes six angles in one picture, to choose from. Needs three: npm i -D three
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -11,12 +13,12 @@ import path from "node:path";
 import { launchBrowser, parseArgs } from "./browser.mjs";
 
 const { options, positional } = parseArgs(process.argv.slice(2), {
-  values: ["out", "width", "height", "turn", "tilt", "lens", "quality"],
+  values: ["out", "width", "height", "turn", "tilt", "lens", "quality", "frame", "set"],
   flags: ["sheet", "no-shadow"],
 });
 const [source] = positional;
 if (!source || !existsSync(source)) {
-  console.error("Usage: node render-object.mjs <object.mjs> [--out picture.webp] [--width 1200] [--height 1200] [--turn 30] [--tilt 18] [--lens 28] [--sheet] [--no-shadow]");
+  console.error("Usage: node render-object.mjs <object.mjs> [--out picture.webp] [--width 1200] [--height 1200] [--turn 30] [--tilt 18] [--lens 28] [--frame units] [--set name=value,name=value] [--sheet] [--no-shadow]");
   process.exit(2);
 }
 
@@ -41,7 +43,13 @@ const settings = {
   lens: Number(options.lens ?? 28),
   quality: Number(options.quality ?? 0.9),
   shadow: !options["no-shadow"],
+  frame: options.frame === undefined ? 0 : Number(options.frame),
+  set: Object.fromEntries((options.set ?? "").split(",").filter(Boolean).map((pair) => [pair.split("=")[0].trim(), pair.split("=").slice(1).join("=").trim()])),
 };
+if (!(settings.frame >= 0)) {
+  console.error("--frame must be a number: how many of the object's units fill the picture");
+  process.exit(2);
+}
 
 const HTML = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>`;
 
@@ -92,7 +100,7 @@ async function setUp({ module, settings }) {
   };
 
   const { default: build } = await import(module);
-  const object = await build({ THREE, make, load: (name) => import(`three/addons/${name}`) });
+  const object = await build({ THREE, make, load: (name) => import(`three/addons/${name}`), options: settings.set });
   object.traverse((part) => {
     if (part.isMesh) [part.castShadow, part.receiveShadow] = [part.name !== "label", true];
   });
@@ -125,9 +133,10 @@ async function setUp({ module, settings }) {
   const holder = new THREE.Group();
   holder.add(object);
   object.position.sub(new THREE.Vector3(middle.x, bounds.min.y, middle.z));
-  holder.scale.setScalar(1 / Math.max(size.x, size.y, size.z));
+  const unit = settings.frame || Math.max(size.x, size.y, size.z);
+  holder.scale.setScalar(1 / unit);
   scene.add(holder);
-  const height = size.y / Math.max(size.x, size.y, size.z);
+  const height = settings.frame ? 1 : size.y / unit;
 
   // Six lamps close together act as one large lamp, so shadows get softer the further they fall.
   for (let i = 0; i < 6; i++) {
@@ -147,7 +156,7 @@ async function setUp({ module, settings }) {
   scene.add(floor);
 
   const corners = [];
-  const box = new THREE.Box3().setFromObject(holder);
+  const box = settings.frame ? new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(0.5, 1, 0.5)) : new THREE.Box3().setFromObject(holder);
   for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z));
 
   window.__shoot = ({ width, height: tall, turn, tilt, lens, type, quality }) => {
@@ -176,6 +185,7 @@ async function setUp({ module, settings }) {
       top = Math.min(top, y); bottom = Math.max(bottom, y + 1);
     }
     if (right <= left) throw new Error("the picture is empty: the object has no visible parts");
+    if (settings.frame) [left, top, right, bottom] = [0, 0, width, tall];
     const scale = Math.min(width / (right - left), tall / (bottom - top));
     const canvas = Object.assign(document.createElement("canvas"), { width: Math.round((right - left) * scale), height: Math.round((bottom - top) * scale) });
     const context = canvas.getContext("2d");

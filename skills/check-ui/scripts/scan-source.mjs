@@ -121,7 +121,7 @@ if (!existsSync(designFile)) {
   const section = next < 0 ? body : body.slice(0, next);
   const links = new Set((section.match(/https?:\/\/[^\s)|>]+/g) ?? []).map((u) => new URL(u).hostname.replace(/^www\./, "")));
   if (links.size < 2) {
-    findings.add("tell", "no-references", "DESIGN.md needs a References section that links at least two real products and says what came from each.", designFile);
+    findings.add("tell", "no-references", "DESIGN.md needs a References section that links at least two real things that were followed, products or the sources of a world, and says what came from each.", designFile);
   }
   const blanks = design.match(/\bTODO\b|<[a-z][a-z ,']{3,}>/gi) ?? [];
   if (blanks.length) findings.add("tell", "design-record-unfinished", "DESIGN.md still has blanks from the template.", [...new Set(blanks)].slice(0, 4).join(", "));

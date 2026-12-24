@@ -53,6 +53,10 @@ export function toUrl(target) {
   if (/^[a-z]+:\/\//i.test(target)) return target;
   const [, file, hash = ""] = target.match(/^([^#]*)(#.*)?$/);
   if (existsSync(file)) return pathToFileURL(path.resolve(file)).href + hash;
+  if (/^[./~]|\.html?$/i.test(file)) {
+    console.error(`There is no file ${path.resolve(file)}. Run this from the folder that holds it, or give the full path.`);
+    process.exit(2);
+  }
   return `https://${target}`;
 }
 

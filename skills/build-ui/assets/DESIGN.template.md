@@ -2,14 +2,21 @@
 
 <one sentence: what a visitor should notice first, and what stays quiet so they do>
 
+## Direction
+
+- **Everybody does:** <the usual look for this kind of product, so that we notice when we drift there>
+- **We do:** <the world it comes from, in one sentence>
+- **In this world** the <thing> is our <screen or data>, and the <thing> is our <action>.
+- **Considered and dropped:** <the other directions, with the reason>
+
 ## References
 
 Copy how these products solve a problem. Never copy their logos, artwork or text.
 
 | Reference | What we took | Where it is used | How we know |
 | --- | --- | --- | --- |
-| [<product>](https://TODO) | <mechanism, with numbers> | <screen or section> | <measured, screenshot, or published breakdown> |
-| [<product>](https://TODO) | <mechanism, with numbers> | <screen or section> | <measured, screenshot, or published breakdown> |
+| [<product>](https://TODO) | <mechanism, with numbers> | <screen or section> | <measured, screenshot, library, or published breakdown> |
+| [<product>](https://TODO) | <mechanism, with numbers> | <screen or section> | <measured, screenshot, library, or published breakdown> |
 
 ## Principles
 

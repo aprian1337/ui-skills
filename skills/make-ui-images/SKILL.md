@@ -52,11 +52,12 @@ For a single-file page, install `three` and keep the object files in `.ui/build`
 
 Start from [assets/object.example.mjs](assets/object.example.mjs). `make` has turned forms, boxes, tubes, cut shapes, labels, and finishes such as rubber, paint, ceramic and metal.
 
-- **Choose objects that suit this:** made of turned, boxed, bent or cut parts, such as cups, weights, bottles, tools, tickets, parcels, lamps, coins, keys. People, animals, food and fabric look wrong. Use photos for those.
+- **Choose objects that suit this:** made of turned, boxed, bent or cut parts, such as cups, weights, bottles, tools, tickets, parcels, lamps, coins, keys. People, animals, food and fabric look wrong, so use photos for those. Plants work when you build the leaves from real outlines and vary them.
 - **Use real measurements.** Look up the size of the thing and build in centimeters. Proportion is what makes it believable.
 - **Never leave an edge sharp.** Real things have a small bevel that catches light, plus one or two details people know them by: a rim, a seam, a printed number, a groove.
 - **Two or three finishes per object.** One matte, one that shines.
 - **Open the angle sheet and look.** Pick the angle where the outline alone says what it is. If a stranger could not name it, fix the shape before the materials.
+- **For a set, or one object in several states,** use the same `--frame` for all, for example `--frame 40` for 40 cm. They then keep their relative size and position, and can be swapped without a jump. Pass colors and states with `--set seat=#7fc4b0,open=1`, and read them in the object file as `options`.
 - Render at twice the size shown. `--no-shadow` is for objects that float or sit on their own drawn floor.
 
 The renderer is a tool for making a file. Do not ship three.js to visitors for a still picture.

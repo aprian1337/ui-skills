@@ -1,0 +1,22 @@
+[
+  {"name":"Dribbble","url":"https://dribbble.com/search/{q}","use":"Single shots and color. Many are concepts that never shipped, so take looks and not flows","signin":"no"},
+  {"name":"Behance","url":"https://www.behance.net/search/projects/{q}","use":"Whole case studies with process and identity","signin":"no"},
+  {"name":"Mobbin","url":"https://mobbin.com/","use":"Real app screens and flows by pattern","signin":"free account"},
+  {"name":"Page Flows","url":"https://pageflows.com/","use":"Recordings of real flows such as onboarding and checkout","signin":"partly"},
+  {"name":"Refero","url":"https://refero.design/","use":"Real product screens, searchable by element","signin":"partly"},
+  {"name":"Land-book","url":"https://land-book.com/","use":"Live landing pages by type and style","signin":"no"},
+  {"name":"Lapa Ninja","url":"https://www.lapa.ninja/","use":"Full-page landing captures by category","signin":"no"},
+  {"name":"Awwwards","url":"https://www.awwwards.com/websites/","use":"Ambitious sites. Good for motion, heavy for tools","signin":"no"},
+  {"name":"Godly","url":"https://godly.website/","use":"Recorded motion on real sites","signin":"no"},
+  {"name":"SiteInspire","url":"https://www.siteinspire.com/","use":"Restrained, typographic sites by style and subject","signin":"no"},
+  {"name":"One Page Love","url":"https://onepagelove.com/","use":"One-page sites by type","signin":"no"},
+  {"name":"Httpster","url":"https://httpster.net/","use":"Odd, characterful real sites","signin":"no"},
+  {"name":"Fonts In Use","url":"https://fontsinuse.com/","use":"Type in real use across print, signs and film, searchable by face and format","signin":"no"},
+  {"name":"Component Gallery","url":"https://component.gallery/","use":"How many design systems build and name the same component","signin":"no"},
+  {"name":"Really Good Emails","url":"https://reallygoodemails.com/","use":"Email design with code","signin":"no"},
+  {"name":"Are.na","url":"https://www.are.na/","use":"Collections by designers that go far beyond the web","signin":"no"},
+  {"name":"Letterform Archive","url":"https://oa.letterformarchive.org/","use":"Scanned posters, type specimens and ephemera","signin":"no"},
+  {"name":"Public Domain Review","url":"https://publicdomainreview.org/collections/","use":"Strange and beautiful pictures that are free to use","signin":"no"},
+  {"name":"David Rumsey Maps","url":"https://www.davidrumsey.com/","use":"Historic maps in high resolution","signin":"no"},
+  {"name":"Cooper Hewitt","url":"https://collection.cooperhewitt.org/","use":"Objects, textiles and patterns, searchable by color","signin":"no"}
+]

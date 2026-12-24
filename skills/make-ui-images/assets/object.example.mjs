@@ -1,8 +1,8 @@
 // An object for render-object.mjs: a stoneware cup of coffee on its saucer.
 // Units are whatever you like; the picture is framed to fit. Build from real proportions.
-export default function build({ THREE, make }) {
+export default function build({ THREE, make, options }) {
   const cup = new THREE.Group();
-  const glaze = make.ceramic("#d9532c");
+  const glaze = make.ceramic(options.glaze ?? "#d9532c"); // --set glaze=#2f6f5a
   const inside = make.ceramic("#f4e9d8");
 
   // [radius, height] from the bottom up. Points make corners; make.curve rounds a run of them.

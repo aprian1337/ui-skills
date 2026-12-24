@@ -91,19 +91,21 @@ async function measureColor(png) {
     context.drawImage(image, 0, 0, 240, 150);
     const { data: px } = context.getImageData(0, 0, 240, 150);
     let vivid = 0;
+    let tinted = 0; // Dusty colors count when they fill the screen.
     let paper = 0;
     let blue = 0;
     for (let i = 0; i < px.length; i += 4) {
       const [r, g, b] = [px[i], px[i + 1], px[i + 2]];
       const spread = Math.max(r, g, b) - Math.min(r, g, b);
       if (spread >= 60) vivid++;
+      if (spread >= 40) tinted++;
       // Royal blue to indigo: hue 220 to 265, strong, neither pale nor nearly black.
       const hue = b === Math.max(r, g, b) && spread ? 240 + (60 * (r - g)) / spread : 0;
       if (spread >= 90 && hue >= 220 && hue <= 265) blue++;
       if (Math.min(r, g, b) > 225 && r - b >= 3 && r - b <= 30) paper++;
     }
     const total = px.length / 4;
-    return { vivid: (vivid / total) * 100, paper: (paper / total) * 100, blue: (blue / total) * 100 };
+    return { vivid: (vivid / total) * 100, tinted: (tinted / total) * 100, paper: (paper / total) * 100, blue: (blue / total) * 100 };
   }, png.toString("base64"));
   await page.close();
   return result;
@@ -127,8 +129,8 @@ async function checkView(url, name, width, theme) {
     if (i < 8) {
       const png = await page.screenshot({ path: path.join(dir, `${width}-${theme}-${i + 1}.png`) });
       if (!i && width === Math.max(...widths)) {
-        const { vivid, paper, blue } = await measureColor(png);
-        if (vivid < 3) findings.add("tell", "colorless", "Almost no color on the first screen, so it looks unfinished rather than calm. Give color a real job and real area.", `${tag} ${name}: ${vivid.toFixed(1)}% of the picture`);
+        const { vivid, tinted, paper, blue } = await measureColor(png);
+        if (vivid < 3 && tinted < 25) findings.add("tell", "colorless", "Almost no color on the first screen, so it looks unfinished rather than calm. Give color a real job and real area.", `${tag} ${name}: ${vivid.toFixed(1)}% of the picture`);
         if (paper > 45) findings.add("tell", "warm-paper", "Most of the screen is warm off-white, the current default for tasteful AI design. Use a color this product owns, or plain white.", `${tag} ${name}: ${Math.round(paper)}% of the picture`);
         if (blue > 12) findings.add("tell", "stock-blue", "Royal blue or indigo fills the screen, the color models pick when nobody chose one. Keep it only if it is the brand's own.", `${tag} ${name}: ${Math.round(blue)}% of the picture`);
       }

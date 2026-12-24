@@ -1,0 +1,4 @@
+{"allow":[
+{"rule":"mono-labels","reason":"The monospace text flagged is log output (level column) that lines up, and server names/code"},
+{"rule":"colorless","reason":"The flagged views are connection-lost and no-servers states (and deep green in dark mode). Grey is deliberate: without data no state color may be claimed"}
+]}

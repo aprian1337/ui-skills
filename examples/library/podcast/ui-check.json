@@ -1,0 +1,1 @@
+{ "allow": [{ "rule": "black-and-acid", "reason": "Dark mode is deep teal (cassette stripe teal lowered) with the cassette's orange stripe for play and position; the teal deck block still covers a large area." }], "ignore": [".ui"] }

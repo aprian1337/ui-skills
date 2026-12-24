@@ -265,7 +265,8 @@ export function semantics() {
     probe.style.fontFamily = family;
     return probe.getBoundingClientRect().width;
   };
-  const generic = /^(serif|sans-serif|monospace|cursive|system-ui|ui-[a-z-]+|-apple-system|BlinkMacSystemFont|inherit|emoji|math)$/i;
+  // Generic families, and fonts that come with a system other than this one.
+  const generic = /^(serif|sans-serif|monospace|cursive|system-ui|ui-[a-z-]+|-apple-system|BlinkMacSystemFont|inherit|emoji|math|SF (Pro|Mono|UI)[a-z ]*|New York|Iowan Old Style|Palatino( Linotype)?|Avenir( Next)?|Charter|Baskerville|Didot|Futura|Menlo|Monaco|Segoe UI[a-z ]*|Cambria|Constantia|Candara|Calibri|Consolas|Cascadia (Code|Mono))$/i;
   const families = new Set();
   for (const el of document.querySelectorAll("body, h1, h2, h3, p, a, button, code, input")) {
     if (ui.shown(el) && !ui.inPreview(el)) families.add(getComputedStyle(el).fontFamily.split(",")[0].trim());

@@ -28,7 +28,7 @@ For a small fix, skip to step 5, follow the existing system, then run step 7 on 
 For a new page or a redesign, ask before you design. The user knows things no search will find, and a wrong direction costs them a whole round. Ask once, in one message, in their language, using the question tool if you have one. Skip whatever they already told you.
 
 1. **References:** "Which sites or apps should this feel like? Links or screenshots are best. If you have none, I will look for some that fit."
-2. **Direction:** offer two or three choices written for this product. Say what each would look like and name a real product that does it, because people can react to "dense and quiet, like Linear" but not to "modern". Always leave room for their own words.
+2. **Direction:** offer two or three choices written for this product. Run the library first (step 3) so that they are really different and at least one surprises. Say what each would look like and name a real thing, because people can react to "your savings are a dam, and you see how full it is" but not to "modern". Always leave room for their own words.
 3. **Limits:** logo, colors, fonts, photos or content that must be used, and anything they dislike.
 4. **Only if it changes the work:** light or dark, how much motion, phone or desktop first.
 
@@ -38,13 +38,21 @@ Then follow the answers:
 | --- | --- |
 | References | Those lead. Measure them first, and search only for what they do not cover |
 | A preference but no references | Search for products that already look and work that way, and show which you picked |
-| "Up to you", or nobody is there to answer | Search by the product's needs, choose, say what you chose and why, and go on |
+| "Up to you", or nobody is there to answer | Get directions from the library, choose the boldest one that still explains the product, say what you chose and why, and go on |
 
 What the user says about their own taste outranks every guideline in these skills. After that comes what a chosen reference really does. The defaults these skills warn about are only a problem when nothing led to them.
 
 ### 3. Get references
 
-Use the `find-ui-references` skill (`../find-ui-references/SKILL.md`). You need two to four real products and, from each, mechanisms you can build, with numbers. The user's own references go first. If there are none, find them on the internet yourself, starting from what this product needs.
+Use the `find-ui-references` skill (`../find-ui-references/SKILL.md`). You need two to four real products and, from each, mechanisms you can build, with numbers. The user's own references go first.
+
+Unless those settle the look, run the library that comes with that skill. It gives three directions that differ in world, layout, color and type, and names the look that everyone else uses so you can avoid it:
+
+```bash
+node <find-ui-references>/scripts/library.mjs brief "what it is and who it is for, in English"
+```
+
+Choose with this rule: the world must explain the product, and a competitor would not have dared. A theme painted over a normal page fails both. Then look on the internet for how good products handle the core task.
 
 Do not start on layout before this. A direction invented first will quietly bend every reference to fit it.
 

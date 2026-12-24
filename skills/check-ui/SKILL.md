@@ -22,7 +22,7 @@ node <this skill>/scripts/check-page.mjs http://localhost:3000 http://localhost:
 - `check-page` takes about a minute per page and saves screenshots to `.ui/shots/`. If dark mode is a class or attribute, add `--dark ".dark"` or `--dark "[data-theme=dark]"`. An HTML file path works in place of a URL. It checks the view that opens, so pass each view of an app as its own address, such as `index.html#members`.
 - Add `--json` for output you want to process.
 
-Pages behind a login, open menus, dialogs and error states are not covered. Reach those yourself with Playwright or a browser tool.
+**The scripts only load pages. They never press anything.** Write a short Playwright script that does the main job from start to finish on desktop and phone: fill in, submit, undo, reload, one wrong input, one very long name. Take a screenshot of each dialog and state it passes. This is where the real bugs are. Pages behind a login need the same.
 
 ## 2. Handle the findings
 

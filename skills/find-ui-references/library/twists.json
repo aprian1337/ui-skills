@@ -1,0 +1,22 @@
+[
+  {"id":"true-size","name":"True size","how":"Show the main thing at its real physical size on the screen, and let everything else be small around it"},
+  {"id":"gets-used","name":"It gets used up","how":"The page shows wear: it empties, fades, fills or gets marked through the day, from real data"},
+  {"id":"one-verb","name":"One verb","how":"Name the single action in one word and make that word the largest thing on screen and the button"},
+  {"id":"inside-out","name":"Inside out","how":"Show the section or the back of the thing, the side only makers see"},
+  {"id":"wrong-tool","name":"The wrong tool","how":"Let people control it with an instrument from the chosen world: a fader, a lid, a flap, a dial"},
+  {"id":"no-nav","name":"No menu","how":"Remove the navigation bar. Places in the picture take people where they need to go"},
+  {"id":"hour","name":"The hour decides","how":"Change what is large, and the light, by the time of day. Morning and evening are different screens"},
+  {"id":"empty-place","name":"The empty place","how":"Leave one obvious gap in the pattern that the visitor fills"},
+  {"id":"absurd-ratio","name":"Honest exaggeration","how":"Draw two quantities at their true ratio even if one runs off the screen"},
+  {"id":"read-aloud","name":"Read it aloud","how":"The status is one spoken sentence with live words in it. No labels anywhere on the first screen"},
+  {"id":"folded","name":"Folded","how":"Content opens along real folds, and each fold answers a bigger question"},
+  {"id":"from-above","name":"From above","how":"Look straight down at it, like a cook, a pilot or a gardener would"},
+  {"id":"two-inks","name":"Two inks","how":"Only two colors plus paper, where their overlap is the third and carries the meaning"},
+  {"id":"one-line","name":"One line","how":"A single unbroken line passes through the page and becomes each thing in turn"},
+  {"id":"collection","name":"Kept things","how":"Everything finished stays, small, in a growing collection at the edge"},
+  {"id":"in-hands","name":"Someone's hands","how":"Show the thing in use by hands or tools, so scale and work are visible"},
+  {"id":"missing","name":"Take away the obvious","how":"Remove the element every competitor has and let its absence make the point"},
+  {"id":"sound","name":"Seen sound","how":"Give events a visual rhythm, as if the page had a beat, with an actual sound only on request"},
+  {"id":"neighbor","name":"Borrow the neighbor","how":"Use the format of a completely different document: a label, a docket, a program, a chart"},
+  {"id":"crowd","name":"Everyone at once","how":"Show all the people, items or days together as one mass, and let one be picked out"}
+]

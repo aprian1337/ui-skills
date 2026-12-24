@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akar · Houseplants that will survive your room</title>
+<meta name="description" content="Tell Akar about your room and see which houseplants are likely to survive in it, then have them delivered.">
+<style>
+:root{--paper:#f5f1e8;--card:#fffdf8;--ink:#17271e;--muted:#5a695f;--green:#1f4d36;--deep:#122e21;--leaf:#4f8a5b;--lime:#d5ec8a;--clay:#c4643f;--line:#e2dccd;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font:600 1.7rem var(--serif);text-decoration:none;display:flex;align-items:center;gap:8px}
+.links{display:flex;gap:28px;font-size:.95rem}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:99px;padding:13px 24px;font-weight:600;text-decoration:none;background:var(--green);color:#fff;transition:transform .2s,background .2s}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c9c2b0}.btn.ghost:hover{background:var(--card)}
+.btn.sm{padding:8px 16px;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 80px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
+h1{font-size:clamp(2.8rem,6.6vw,5.2rem)}
+h1 em{color:var(--leaf)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:30em;margin:22px 0 32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.scene{position:relative;border-radius:260px 260px 28px 28px;overflow:hidden;background:#dfe8d6;aspect-ratio:4/4.5;max-height:620px;width:100%}
+.scene>svg{width:100%;height:100%;display:block}
+.tag{position:absolute;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 14px 34px rgba(18,46,33,.18);font-size:.82rem;line-height:1.35;animation:float 6s ease-in-out infinite}
+.tag b{display:block;font-size:.95rem}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--leaf);margin-right:6px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+section{padding:88px 0}
+.head{max-width:620px;margin-bottom:40px}
+.head p{color:var(--muted);margin-top:14px}
+.finder{background:var(--deep);color:#f3f0e4}
+.finder .head p{color:#b7c6ba}.finder .eyebrow{color:var(--lime)}
+.tool{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+form{background:var(--card);color:var(--ink);border-radius:24px;padding:24px;display:grid;gap:20px}
+fieldset{border:0}
+legend{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;padding:8px 13px;border:1px solid var(--line);border-radius:99px;font-size:.87rem;cursor:pointer;user-select:none}
+.chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--clay);outline-offset:2px}
+.meter{height:10px;border-radius:9px;background:linear-gradient(90deg,#39463d,#8a8f4f,#f1d35b);position:relative;margin:8px 0 6px}
+.meter i{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:4px solid var(--ink);transition:left .4s}
+.small{font-size:.82rem;color:var(--muted)}
+.summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;color:#b7c6ba}
+.summary b{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.plant{background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.art{background:var(--bg);height:200px;position:relative}
+.art svg{width:100%;height:100%;display:block}
+.badge{position:absolute;left:12px;top:12px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--lime)}
+.badge.mid{background:#fbe3a1}.badge.low{background:#f4c3ae}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.plant h3{font-size:1.3rem}
+.latin{font-style:italic;font-size:.8rem;color:var(--muted);margin-top:-6px}
+.bar{height:6px;background:#ece7da;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf)}
+.mid-bar{background:#d9a526!important}.low-bar{background:var(--clay)!important}
+.why{font-size:.85rem;color:var(--muted);flex:1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);font:600 1.2rem var(--serif);margin-bottom:40px}
+.step h3{font-size:1.5rem;margin-bottom:8px}.step p{color:var(--muted)}
+.lights{display:grid;grid-template-columns:repeat(4,1fr);border-radius:28px;overflow:hidden}
+.lights div{padding:28px 22px;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end}
+.lights h3{font-size:1.4rem;margin-bottom:6px}.lights p{font-size:.9rem}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font:500 1.25rem var(--serif);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--clay)}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+.cta{background:var(--clay);color:#fff8f0;border-radius:32px;padding:64px 32px;text-align:center;margin-bottom:48px}
+.cta p{margin:12px auto 26px;max-width:30em}
+.cta .btn{background:#fff8f0;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{border:0;padding:24px;background:var(--card);color:var(--ink);margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(420px,100%);box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+dialog::backdrop{background:rgba(10,25,17,.5)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.link{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:.85rem}
+@media(min-width:901px){form{position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto}}
+@media(max-width:900px){
+.links{display:none}
+.hero,.tool,.faq{grid-template-columns:minmax(0,1fr)}
+.hero{padding:40px 0 56px;gap:36px}
+.steps{grid-template-columns:1fr}.step::before{margin-bottom:20px}
+.lights{grid-template-columns:1fr 1fr}
+section{padding:60px 0}
+}
+@media(max-width:520px){
+.grid{grid-template-columns:1fr}
+.lights{grid-template-columns:1fr}.lights div{min-height:150px}
+.scene{aspect-ratio:4/4.8}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 14C13 6 18 3 24 3c0 7-4 11-11 11Z" fill="#4f8a5b"/><path d="M13 14C13 9 9 6 3 6c0 5 4 8 10 8Z" fill="#1f4d36"/><path d="M13 13v7m0-2-5 6m5-6 5 6" stroke="#c4643f" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>akar</a>
+  <div class="links"><a href="#finder">Room check</a><a href="#how">How it works</a><a href="#light">Light guide</a><a href="#faq">Questions</a></div>
+  <button class="btn sm ghost" id="open">Basket · <span id="count">0</span></button>
+</nav>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">Houseplants, delivered</p>
+    <h1>Plants that will <em>actually live</em> in your room.</h1>
+    <p class="lede">Tell us about your window, your habits and your pets. We’ll show you which plants are likely to make it, which ones won’t, and why. Then we bring them to your door.</p>
+    <div class="actions"><a class="btn" href="#finder">Check my room →</a><a class="btn ghost" href="#how">How it works</a></div>
+  </div>
+  <div style="position:relative">
+    <div class="scene"><svg id="scene" viewBox="0 0 400 450" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of potted plants beside a sunny window"></svg></div>
+    <div class="tag" style="left:-8px;top:38%"><b>Snake plant</b><span class="dot"></span>Fine in a dim corner</div>
+    <div class="tag" style="right:-8px;top:56%;animation-delay:-3s"><b>Monstera</b><span class="dot"></span>Wants bright shade</div>
+  </div>
+</div>
+
+<section class="finder" id="finder">
+<div class="wrap">
+  <div class="head"><p class="eyebrow">The room check</p><h2>Describe the spot. We’ll be honest about it.</h2><p>Think of the exact place the pot will sit. Results update as you tap.</p></div>
+  <div class="tool">
+    <form id="form">
+      <fieldset><legend>Where do you live?</legend><div class="chips" data-name="hemi" data-opts="n:North of equator|s:South of equator"></div></fieldset>
+      <fieldset><legend>Window faces</legend><div class="chips" data-name="dir" data-opts="N:North|E:East|S:South|W:West|0:No window" data-default="E"></div></fieldset>
+      <fieldset><legend>Distance from the window</legend><div class="chips" data-name="dist" data-opts="1:On the sill|0.68:1–2 m away|0.4:3 m or more" data-default="0.68"></div></fieldset>
+      <div aria-live="polite"><div class="row"><b id="lightName"></b><span class="small">estimated light</span></div><div class="meter"><i id="mark"></i></div></div>
+      <fieldset><legend>You’ll remember to water…</legend><div class="chips" data-name="water" data-opts="4:Twice a week|8:Weekly|18:When I remember" data-default="8"></div></fieldset>
+      <fieldset><legend>Does it get cold or draughty?</legend><div class="chips" data-name="cold" data-opts="0:No|1:Yes, sometimes"></div></fieldset>
+      <fieldset><legend>Pets that chew things?</legend><div class="chips" data-name="pets" data-opts="0:No|1:Cats or dogs"></div></fieldset>
+    </form>
+    <div>
+      <div class="summary"><span id="summary" aria-live="polite"></span><span>Sorted by survival odds</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="how">
+<div class="wrap">
+  <div class="head"><p class="eyebrow">How it works</p><h2>Less guessing, fewer brown leaves.</h2></div>
+  <div class="steps">
+    <article class="step"><h3>Tell us the spot</h3><p>Window direction, distance, your watering rhythm, draughts and pets. It takes under a minute.</p></article>
+    <article class="step"><h3>See the odds</h3><p>Each plant is rated for that exact spot, with the main risk spelled out. No plant is “easy” everywhere.</p></article>
+    <article class="step"><h3>We deliver</h3><p>Your plants arrive potted, with a care card written for the room you described.</p></article>
+  </div>
+</div>
+</section>
+
+<section id="light" style="padding-top:0">
+<div class="wrap">
+  <div class="head"><p class="eyebrow">Light guide</p><h2>“Bright” means less than you think.</h2><p>Eyes adjust to dim rooms. Plants can’t. Light falls off quickly as you move away from the glass.</p></div>
+  <div class="lights">
+    <div style="background:#26352b;color:#eef0e6"><h3>Low</h3><p>Far from any window. Reading a book by daylight takes effort.</p></div>
+    <div style="background:#55714f;color:#fff"><h3>Medium</h3><p>A few steps from a window, or right beside a shaded one.</p></div>
+    <div style="background:#b9cd7e"><h3>Bright indirect</h3><p>Near a window with plenty of sky, out of harsh midday rays.</p></div>
+    <div style="background:#f3d768"><h3>Direct sun</h3><p>On a sill where sunlight lands on the leaves for hours.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="faq" style="padding-top:0">
+<div class="wrap faq">
+  <h2>Good questions.</h2>
+  <div>
+    <details open><summary>How accurate is the room check?</summary><p>It’s a rule of thumb built on light, watering, temperature and pet safety. Trees outside, tall buildings, tinted glass and the season all change the real picture, so treat the score as a guide and not a promise.</p></details>
+    <details><summary>What about winter?</summary><p>Days are shorter and light is weaker, so most houseplants grow slowly and drink less. Move them a little closer to the window and let the soil dry more between waterings.</p></details>
+    <details><summary>What does “pet safe” mean here?</summary><p>The plant is commonly listed as non-toxic to cats and dogs. Chewing any plant can still upset a stomach. If your pet has eaten one and seems unwell, call a vet.</p></details>
+    <details><summary>I live near the equator. Does window direction matter?</summary><p>Much less. Sun height and the season matter there, as do overhangs and neighbouring walls. Pay most attention to distance from the window.</p></details>
+  </div>
+</div>
+</section>
+
+<div class="wrap"><div class="cta"><h2>Your corner is waiting.</h2><p>Akar means <i>root</i> in Malay and Indonesian. Start with a plant that can put some down.</p><a class="btn" href="#finder">Check my room</a></div></div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Akar</span><span>Survival scores are estimates, not guarantees.</span></div></footer>
+
+<dialog id="basket" aria-labelledby="bt">
+  <div class="row"><h3 id="bt" style="font-size:1.8rem">Your basket</h3><button class="link" id="close">Close</button></div>
+  <div id="items"></div>
+</dialog>
+
+<script>
+// Sample catalogue: names, prices and care thresholds are editable here.
+// light: [lowest tolerated, ideal from, ideal to] on a 0–4 scale; dry: days it can comfortably go unwatered
+const P=[
+{id:"snake",n:"Snake plant",l:"Dracaena trifasciata",price:24,light:[.5,1.4,3.6],dry:21,min:4,cold:1,pet:0,art:"blade",bg:"#e6ead3"},
+{id:"zz",n:"ZZ plant",l:"Zamioculcas zamiifolia",price:28,light:[.6,1.4,3],dry:21,min:4,cold:0,pet:0,art:"zz",bg:"#f0e3d3"},
+{id:"pothos",n:"Golden pothos",l:"Epipremnum aureum",price:16,light:[.7,1.6,3],dry:10,min:6,cold:0,pet:0,art:"trail",bg:"#dfe9e2"},
+{id:"monstera",n:"Monstera",l:"Monstera deliciosa",price:42,light:[1.3,2.1,3.1],dry:9,min:8,cold:0,pet:0,art:"mon",bg:"#f2e6c9"},
+{id:"palm",n:"Parlour palm",l:"Chamaedorea elegans",price:30,light:[.8,1.4,2.7],dry:8,min:6,cold:0,pet:1,art:"palm",bg:"#e9ddd6"},
+{id:"iron",n:"Cast iron plant",l:"Aspidistra elatior",price:34,light:[.4,1,2.4],dry:14,min:3,cold:1,pet:1,art:"broad",bg:"#dde4d5"},
+{id:"spider",n:"Spider plant",l:"Chlorophytum comosum",price:14,light:[1,1.8,3.2],dry:8,min:4,cold:1,pet:1,art:"grass",bg:"#f3e2d0"},
+{id:"pep",n:"Baby rubber plant",l:"Peperomia obtusifolia",price:18,light:[1.2,1.9,3],dry:11,min:7,cold:0,pet:1,art:"round",bg:"#e4e8ee"},
+{id:"pony",n:"Ponytail palm",l:"Beaucarnea recurvata",price:32,light:[2,2.8,4],dry:21,min:3,cold:1,pet:1,art:"pony",bg:"#f6e7bd"},
+{id:"aloe",n:"Aloe vera",l:"Aloe vera",price:15,light:[2.2,3,4],dry:21,min:5,cold:1,pet:0,art:"aloe",bg:"#f4dfcf"},
+{id:"cal",n:"Calathea",l:"Goeppertia orbifolia",price:26,light:[1,1.6,2.4],dry:5,min:10,cold:0,pet:1,art:"stripe",bg:"#e2eadc"},
+{id:"lily",n:"Peace lily",l:"Spathiphyllum",price:22,light:[.9,1.5,2.7],dry:5,min:8,cold:0,pet:0,art:"lily",bg:"#e7e4da"}];
+
+const G=["#1f4d36","#2f6b45","#4f8a5b","#74a866"];
+const rot=(d,x,y,a,f,extra="")=>`<path d="${d}" fill="${f}" ${extra} transform="translate(${x} ${y}) rotate(${a})"/>`;
+const blade=(len,w)=>`M0 0C${-w} ${-len*.3} ${-w*.8} ${-len*.75} 0 ${-len}C${w*.8} ${-len*.75} ${w} ${-len*.3} 0 0Z`;
+const stem=(x,y,color="#2f6b45")=>`<path d="M100 150Q100 ${(150+y)/2} ${x} ${y}" stroke="${color}" stroke-width="3" fill="none"/>`;
+function foliage(t){
+  let s="";const c=i=>G[i%4];
+  if(t==="blade")[-24,20,-10,10,-1].forEach((a,i)=>{const d=blade([80,88,108,100,125][i],13);s+=rot(d,100+a/3,152,a/2,c(i),'stroke="#cbd873" stroke-width="2"')});
+  if(t==="aloe")[-65,65,-42,42,-18,18,0].forEach((a,i)=>s+=rot(blade(65+i*5,11),100,152,a,i%2?"#6f9e6a":"#8bb57d"));
+  if(t==="grass"||t==="pony"){const y=t==="pony"?85:142;if(t==="pony")s+=`<path d="M86 152Q96 140 95 ${y}h10Q104 140 114 152Z" fill="#8a6a4a"/>`;
+    for(let i=0;i<15;i++){const k=(i-7)/7,h=35+(i*13)%30;s+=`<path d="M100 ${y}q${k*40} ${-h} ${k*78} ${-h*.2+Math.abs(k)*22}" stroke="${c(i)}" stroke-width="${t==="pony"?3:5}" fill="none" stroke-linecap="round"/>`}}
+  if(t==="broad"||t==="stripe"||t==="lily")[-52,48,-28,30,-8,12].forEach((a,i)=>{const len=t==="stripe"?78+i*4:80+i*7,w=t==="stripe"?34:20;
+    s+=rot(blade(len,w),100,152,a,c(i));s+=rot(`M0 0V${-len*.9}`,100,152,a,"none",`stroke="${t==="stripe"?"#cfe3bd":"#8fb57d"}" stroke-width="1.5"`);
+    if(t==="stripe")for(let j=1;j<5;j++)s+=rot(`M-13 ${-len*j/6-8}L0 ${-len*j/6}L13 ${-len*j/6-8}`,100,152,a,"none",'stroke="#cfe3bd" stroke-width="2.5"')});
+  if(t==="lily")[[76,42],[124,58]].forEach(([x,y])=>{s+=stem(x,y)+rot(blade(34,17),x,y+4,(x-100)/3,"#fffdf5")+`<path d="M${x} ${y}v-18" stroke="#e4c65a" stroke-width="4" stroke-linecap="round"/>`});
+  if(t==="mon")[[55,95,-55],[148,88,52],[72,58,-25],[128,45,22],[100,82,0]].forEach(([x,y,a],i)=>{s+=stem(x,y)+`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 8C-38 14-40-32 0-44C40-32 38 14 0 8Z" fill="${c(i)}"/><path d="M-32-20L-10-13M-31-2L-9-3M32-20L10-13M31-2L9-3" stroke="var(--bg,#dfe8d6)" stroke-width="4" stroke-linecap="round"/><path d="M0 8V-34" stroke="#8fb57d" stroke-width="1.5"/></g>`});
+  if(t==="zz"||t==="palm")[-42,38,-18,16,0].forEach((a,i)=>{const len=80+i*9;let g=`<path d="M0 0V${-len}" stroke="#2f6b45" stroke-width="3"/>`;
+    for(let j=2;j<8;j++){const y=-len*j/8,w=t==="zz"?22:36;[-1,1].forEach(d=>g+=rot(blade(w,t==="zz"?11:5),0,y,d*(t==="zz"?48:62),c(i+(t==="zz"?0:1))))}
+    g+=rot(blade(22,8),0,-len+4,0,c(i+1));s+=`<g transform="translate(${100+a/4} 152) rotate(${a*.8})">${g}</g>`});
+  if(t==="round")[[70,128],[130,126],[62,105],[138,100],[84,108],[118,106],[78,80],[124,78],[101,95],[100,62]].forEach(([x,y],i)=>s+=stem(x,y)+`<ellipse cx="${x}" cy="${y}" rx="17" ry="21" fill="${c(i)}" transform="rotate(${(x-100)*.8} ${x} ${y})"/>`);
+  if(t==="trail"){const heart="M0 0C-18-4-16-24-6-22Q0-21 0-16Q0-21 6-22C16-24 18-4 0 0Z";
+    [[-55,190],[52,200],[-30,178]].forEach(([dx,end],i)=>{s+=`<path d="M100 148Q${100+dx*1.3} 120 ${100+dx} ${end}" stroke="#2f6b45" stroke-width="2.5" fill="none"/>`;
+      for(let j=1;j<=5;j++){const u=j/5,x=(1-u)**2*100+2*u*(1-u)*(100+dx*1.3)+u*u*(100+dx),y=(1-u)**2*148+2*u*(1-u)*120+u*u*end;s+=rot(heart,x,y,(j%2?35:-35)+180*(u>.6),c(i+j))}});
+    [[-60,0],[55,1],[-30,2],[30,3],[-5,0],[10,2]].forEach(([a,i],k)=>s+=rot(heart,100+a/4,148-(k>3?28:12),a,c(i),'style="scale:1"')+rot(heart,100+a/2,132-(k>3?20:0),a,c(i+1)))}
+  return s;
+}
+const pot=(color)=>`<ellipse cx="100" cy="205" rx="46" ry="6" fill="#000" opacity=".1"/><path d="M64 150h72l-10 52q-1 4-6 4H80q-5 0-6-4Z" fill="${color}"/><rect x="60" y="145" width="80" height="11" rx="4" fill="${color}"/><rect x="60" y="153" width="80" height="3" fill="#000" opacity=".12"/>`;
+const POTS=["#c4643f","#e9dcc3","#35594a","#d69a5c"];
+const drawing=(p,i)=>p.art==="trail"?pot(POTS[i%4])+foliage(p.art):`<g>${foliage(p.art)}</g>`+pot(POTS[i%4]);
+const by=id=>P.find(p=>p.id===id);
+
+// hero scene
+document.getElementById("scene").innerHTML=`
+<rect width="400" height="450" fill="#dfe8d6"/>
+<path d="M100 330V140a100 100 0 0 1 200 0v190Z" fill="#fdf0bd" stroke="#fffdf8" stroke-width="10"/>
+<circle cx="245" cy="112" r="28" fill="#f3c95a"/>
+<path d="M200 42v288M100 190h200" stroke="#fffdf8" stroke-width="6"/>
+<path d="M100 330h200l90 120H40Z" fill="#fff6cf" opacity=".55"/>
+<rect y="392" width="400" height="58" fill="#c9a47c" opacity=".55"/>
+<g transform="translate(-22 185) scale(1.14)"><g class="sway">${foliage("blade")}</g>${pot("#e9dcc3")}</g>
+<g transform="translate(170 130) scale(1.4)" style="--bg:#dfe8d6"><g class="sway" style="animation-delay:-3s">${foliage("mon")}</g>${pot("#c4643f")}</g>
+<g transform="translate(96 265) scale(.82)">${pot("#35594a")}${foliage("trail")}</g>`;
+
+// form
+document.querySelectorAll(".chips").forEach(el=>{
+  const opts=el.dataset.opts.split("|").map(o=>o.split(":"));
+  const def=el.dataset.default??opts[0][0];
+  el.innerHTML=opts.map(([v,t])=>`<label><input type="radio" name="${el.dataset.name}" value="${v}" ${v===def?"checked":""}><span>${t}</span></label>`).join("");
+});
+
+function assess(p,r){
+  let score=96;const issues=[];
+  const hit=(n,msg)=>{score-=n;issues.push([n,msg])};
+  const [lo,a,b]=p.light,L=r.light;
+  if(L<lo) hit(40+(lo-L)*35,"Too dark here. It would slowly fade.");
+  else if(L<a) hit((a-L)/(a-lo||1)*24,"A bit dim, so expect slow growth.");
+  else if(L>b) hit((L-b)*28,"Strong sun may scorch the leaves.");
+  if(r.water>p.dry) hit(12+(r.water-p.dry)*2.5,"Needs water more often than you’d give it.");
+  else if(r.water<8&&p.dry>=18) hit(14,"Easy to overwater. Let it dry out fully.");
+  if(r.cold&&!p.cold) hit(p.min>=8?26:14,"Dislikes cold draughts.");
+  const toxic=r.pets&&!p.pet;
+  issues.sort((x,y)=>y[0]-x[0]);
+  return {p,score:Math.max(5,Math.round(score)),toxic,
+    why:toxic?"Toxic to cats and dogs if chewed. Skip it, or keep it well out of reach.":issues[0]?.[1]??"Light and watering both suit it."};
+}
+
+const basket={};
+function render(){
+  const f=Object.fromEntries(new FormData(document.getElementById("form")));
+  const base={S:3.6,W:3,E:2.6,N:1.6,0:.5};
+  let dir=f.dir;if(f.hemi==="s"&&(dir==="N"||dir==="S"))dir=dir==="N"?"S":"N";
+  const light=f.dir==="0"?.3:base[dir]*+f.dist;
+  const name=light<1?"Low light":light<1.9?"Medium light":light<3.1?"Bright indirect":"Direct sun";
+  document.getElementById("lightName").textContent=name;
+  document.getElementById("mark").style.left=Math.min(96,Math.max(4,light/4*100))+"%";
+  const res=P.map(p=>assess(p,{light,water:+f.water,cold:+f.cold,pets:+f.pets})).sort((a,b)=>a.toxic-b.toxic||b.score-a.score);
+  const good=res.filter(r=>!r.toxic&&r.score>=75).length;
+  document.getElementById("summary").innerHTML=good?`<b>${good} of ${P.length}</b> plants should do well here`:`<b>A tough spot.</b> Try moving closer to a window`;
+  document.getElementById("grid").innerHTML=res.map(r=>{
+    const {p}=r,k=r.toxic?"low":r.score>=75?"":r.score>=50?"mid":"low";
+    const label=r.toxic?"Not pet safe":k===""?"Should thrive":k==="mid"?"Might cope":"Likely to struggle";
+    return `<article class="plant"><div class="art" style="--bg:${p.bg}"><svg viewBox="0 0 200 216" aria-hidden="true">${drawing(p,P.indexOf(p))}</svg><span class="badge ${k}">${label}</span></div>
+    <div class="body"><div class="row"><h3>${p.n}</h3><b>$${p.price}</b></div><p class="latin">${p.l}${p.pet?" · pet safe":""}</p>
+    <div class="row small"><span>Survival odds</span><b>${r.score}/100</b></div><div class="bar"><i class="${k&&k+"-bar"}" style="width:${r.score}%"></i></div>
+    <p class="why">${r.why}</p><button type="button" class="btn sm ${k?"ghost":""}" data-add="${p.id}" aria-label="Add ${p.n} to basket">${basket[p.id]?`In basket (${basket[p.id]}) · add another`:"Add to basket"}</button></div></article>`;
+  }).join("");
+}
+function renderBasket(){
+  const ids=Object.keys(basket);
+  document.getElementById("count").textContent=ids.reduce((n,i)=>n+basket[i],0);
+  document.getElementById("items").innerHTML=ids.length?ids.map(i=>`<div class="line"><div><b>${by(i).n}</b><div class="small">${basket[i]} × $${by(i).price}</div></div><button class="link" data-remove="${i}">Remove one</button></div>`).join("")
+    +`<div class="line"><b>Subtotal</b><b>$${ids.reduce((n,i)=>n+basket[i]*by(i).price,0)}</b></div><p class="small" style="margin-top:16px">Online checkout isn’t open yet, so nothing will be charged or sent.</p>`
+    :`<p class="small" style="margin-top:24px">Nothing here yet. Run the room check and add a plant.</p>`;
+}
+const dlg=document.getElementById("basket");
+document.getElementById("form").addEventListener("change",render);
+document.getElementById("open").onclick=()=>dlg.showModal();
+document.getElementById("close").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]"),r=e.target.closest("[data-remove]");
+  if(a){const id=a.dataset.add;basket[id]=(basket[id]||0)+1;render();renderBasket();document.querySelector(`[data-add="${id}"]`).focus({preventScroll:true})}
+  if(r){const id=r.dataset.remove;if(!--basket[id])delete basket[id];render();renderBasket()}
+});
+render();renderBasket();
+</script>
+</body>
+</html>

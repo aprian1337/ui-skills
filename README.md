@@ -8,43 +8,68 @@ Ask an agent for something "modern and beautiful" and you get the average of eve
 
 ## Before and after
 
-Same request, same model, no edits to the pages.
+Same request, same model, no edits to the pages. All of them are first attempts.
 
-> Build a landing page for Kasira, a cashier app for small coffee shops. Make it modern and beautiful.
-
-| Without the skills | With the skills |
-| --- | --- |
-| ![Cream page, serif headline with one part in brown, a pill label, emoji tiles in a tablet frame](docs/coffee-without.jpg) | ![White page, huge condensed headline "Tap the drink. Take the money." above a large working register with drawn drinks](docs/coffee-with.jpg) |
-| Cream, a serif, a pill label, emoji, then six equal feature cards | The register is the page. Tap a drink and it lands in the order; the receipt and the day's total follow |
-
-> Build a dashboard for the owner of a small gym to manage members and class bookings. Make it modern and beautiful.
+> Build a booking web app for a small barbershop with four chairs, where a customer picks a barber, a service and a time. Make it modern and beautiful.
 
 | Without the skills | With the skills |
 | --- | --- |
-| ![Dark navy dashboard with purple gradients, four number tiles and a bar chart](docs/gym-without.jpg) | ![Turf green front desk screen with a large 17:30, a yellow kettlebell standing out of its panel, and one tile per person booked](docs/gym-with.jpg) |
-| Dark navy, purple gradient, four number tiles, a chart | The next class is the page. Tap a name and the tile turns yellow. Turf green and kettlebell colors come from a gym floor, and the kettlebell is rendered from code |
+| ![Dark green header with a serif headline, cream page, four cards with initials](docs/barber-without.jpg) | ![Red page, "Pick your chair" in heavy poster type, four mint barber chairs standing on a checkered floor](docs/barber-with.jpg) |
+| Cream, a serif, cards with initials in circles | The four chairs are the page, and choosing a chair is choosing a barber. The type comes from old wood type posters, one width of letter per name |
+
+> Build a landing page for Akar, a shop that delivers houseplants and tells you which ones will survive in your room. Make it modern and beautiful.
+
+| Without the skills | With the skills |
+| --- | --- |
+| ![Cream page, serif headline with two words in green italics, a drawn window with plants](docs/plants-without.jpg) | ![Yellow page, "Will it live in your room?" beside a room where light fades from yellow to plum and a monstera stands one meter from the window](docs/plants-with.jpg) |
+| Cream, a serif, two words in green italics, floating cards | The promise is the page. Drag the plant away from the window and it thrives, copes or wilts. The light fades like the edge of an ikat cloth |
 
 <details>
 <summary>On a phone</summary>
 
 | Without | With | Without | With |
 | --- | --- | --- | --- |
-| ![](docs/coffee-without-phone.jpg) | ![](docs/coffee-with-phone.jpg) | ![](docs/gym-without-phone.jpg) | ![](docs/gym-with-phone.jpg) |
+| ![](docs/barber-without-phone.jpg) | ![](docs/barber-with-phone.jpg) | ![](docs/plants-without-phone.jpg) | ![](docs/plants-with-phone.jpg) |
 
 </details>
 
-`check-page`, the script in this repo, on the same four pages:
+Six more requests, one attempt each, none of them edited:
 
-| Page | Broken | Signs of generic design |
+![A yellow budget app with a till roll that gets thinner, a violet night run with a city map, a teal podcast player shaped like a cassette, a server dashboard where failing servers shake like a seismograph, a dental front desk drawn as a floor plan, and a red room finder with a key](docs/library-six.jpg)
+
+| Request | The idea it found | Open |
 | --- | --- | --- |
-| Coffee, without | 1 | 7 |
-| Coffee, with | 0 | 0 |
-| Gym, without | 1 | 3 |
-| Gym, with | 0 | 0 |
+| Personal budget | Your month is a till roll. It gets thinner as you spend | [budget](examples/library/budget/index.html) |
+| Night run | The course unrolled into a strip, in the colors of the Munich 1972 games | [night-run](examples/library/night-run/index.html) |
+| Podcast player | How far you are is how much tape is on each reel | [podcast](examples/library/podcast/index.html) |
+| Server health | A healthy server is a flat line and a failing one shakes, like a seismograph | [server-health](examples/library/server-health/index.html) |
+| Dental front desk | The clinic from above, colored like old fire insurance maps | [dental-desk](examples/library/dental-desk/index.html) |
+| Rooms for students | Enamel house signs, and every room drawn to scale | [student-rooms](examples/library/student-rooms/index.html) |
 
-The gym page is the pick of the last two runs, after earlier versions of the skills gave results that were too plain. The other pages are first attempts. [How they were made](examples/before-after/README.md) has the full count.
+[How they were made](examples/README.md), including what went wrong. Two earlier pairs, a cashier app and a gym, are in [before-after](examples/before-after/README.md).
 
-The "with" agents could run that script while they worked, so treat this as a check of the script more than a score. The pictures are the evidence. All four pages are in the repo, so open them and judge.
+## The library
+
+Asking a model for creative directions gives you the same five every time. So the directions come from data, outside the model and mostly outside the web:
+
+| | |
+| --- | --- |
+| **114 worlds** | Station clocks, nautical charts, batik, chess notation, mixing desks, seismographs, pecel lele banners. Each says how it looks, how it could work as an interface, its colors, type, motion and a source to look at |
+| **40 products** | From GitHub to Swiss railways and the Financial Times. The colors are read from their published design packages, with the version, and [a script](tools/check-library.mjs) checks every one |
+| **65 kinds of product** | What everybody does (so you can avoid it), real things from that trade, and a first screen only it could have |
+| **24 layouts, 20 twists, 54 free fonts, 20 galleries** | To combine, and to look further |
+
+```bash
+node skills/find-ui-references/scripts/library.mjs brief "booking app for a barbershop"
+```
+
+A brief gives three directions that differ in world, layout, leading color and type: one close to the product, one from next door, one from far away. It remembers what it showed you, so the next run brings new ones. Worlds, layouts and twists alone make 54,720 combinations before colors, fonts and products. Many of them are nonsense, and the skill tells the agent how to judge: the world must explain the product, not decorate it.
+
+```bash
+node skills/find-ui-references/scripts/library.mjs search "waiting in line"
+```
+
+It needs no packages and no network.
 
 ## Install
 
@@ -79,14 +104,14 @@ The agent first asks you a few things:
 - **Which direction do you like?** Two or three choices written for your product, each tied to something real you can look at.
 - **What has to stay, and what do you dislike?**
 
-Say "up to you" and it goes ahead on its own. Your answers win over its rules.
+Say "up to you" and it picks from the library on its own. Your answers win over its rules.
 
 ## What is inside
 
 | Skill | What it does |
 | --- | --- |
 | [`build-ui`](skills/build-ui/SKILL.md) | The whole job, from questions to handing over. Start here |
-| [`find-ui-references`](skills/find-ui-references/SKILL.md) | Finds real products, measures them and turns them into things you can build |
+| [`find-ui-references`](skills/find-ui-references/SKILL.md) | The library, a script that measures live sites, and how to turn both into things you can build |
 | [`make-ui-images`](skills/make-ui-images/SKILL.md) | Suggests pictures that fit, finds free ones and keeps the credits, or renders 3D objects from code |
 | [`add-ui-motion`](skills/add-ui-motion/SKILL.md) | Motion that explains something and does not crash phones, with code |
 | [`check-ui`](skills/check-ui/SKILL.md) | Tests the page in a real browser, then compares it with the references |
@@ -134,13 +159,16 @@ A real product gives it something better to follow: not "bold typography" but "o
 - `find-images` has only been tested against a local copy of the image sites' answers so far. Please open an issue if a live search fails.
 - Phone load is measured in desktop Chromium. Try heavy pages on a real phone.
 - The wording checks know English and a little Indonesian.
-- It takes longer than asking without the skills: about five times as long for the coffee page, and seven minutes for the gym.
+- World colors are approximate, and the sources of about a third of the worlds were opened while making the library. The rest are links to well-known articles. Corrections are welcome.
+- It takes longer than asking without the skills: four to seven minutes against one or two.
 
 ## Contributing
 
 Pages that still came out generic are the most useful thing you can send. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
 ## Credits and license
+
+The idea of a searchable design library inside a skill comes from [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). No data was taken from it.
 
 The list of generic-design signs was checked against [codexdesign.io](https://codexdesign.io/guides/ai-ui-design-tells) and [Capital & Compute](https://capitalandcompute.net/blog/fix-ai-slop-design/).
 

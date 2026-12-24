@@ -1,9 +1,9 @@
 {
   "name": "ui-skills",
-  "version": "1.2.0",
-  "description": "Build web UI from real references instead of AI defaults: find and measure references, find or render images, build, add motion, and check the result in a browser.",
+  "version": "1.3.0",
+  "description": "Build web UI from real references instead of AI defaults: a library of design references that combines into new directions, measured references, free or rendered images, build, add motion, and check the result in a browser.",
   "author": { "name": "Dwiky", "url": "https://github.com/aprian1337" },
   "repository": "https://github.com/aprian1337/ui-skills",
   "license": "MIT",
-  "keywords": ["ui", "ux", "design", "frontend", "motion", "accessibility"]
+  "keywords": ["ui", "ux", "design", "frontend", "design-references", "motion", "accessibility"]
 }

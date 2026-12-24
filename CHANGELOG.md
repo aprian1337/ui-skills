@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- A searchable reference library in `find-ui-references`: 114 visual worlds from outside the web, 40 products with colors from their published design packages, 65 kinds of product, layouts, twists, free fonts and galleries. Works offline.
+- `library.mjs brief` combines them into three different directions and does not repeat itself. `search` and `show` look things up.
+- `DESIGN.md` starts with the direction: what everybody does, what we do, and why the world explains the product.
+- `render-object` keeps relative size with `--frame` and takes colors and states with `--set`.
+- `check-page` says so when a file does not exist, and no longer calls system fonts of other platforms missing.
+- Eight new examples from eight requests.
+
 ## 1.2.0
 
 - New skill `make-ui-images`: suggests pictures, finds free ones on Openverse and Wikimedia Commons with their credits, and renders 3D objects from code.
