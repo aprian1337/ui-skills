@@ -73,14 +73,22 @@ It needs no packages and no network.
 
 ## Install
 
-**Claude Code**
+**Any agent**, from your project folder:
+
+```bash
+npx skills add aprian1337/ui-skills
+```
+
+Take all five skills, because they refer to each other.
+
+**As a Claude Code plugin**
 
 ```
 /plugin marketplace add aprian1337/ui-skills
 /plugin install ui-skills@aprian1337-ui
 ```
 
-**Any other agent that reads skills from a folder.** Copy all five, because they refer to each other:
+**By hand**, for an agent that reads skills from a folder:
 
 ```bash
 git clone https://github.com/aprian1337/ui-skills
