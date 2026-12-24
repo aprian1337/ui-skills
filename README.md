@@ -172,4 +172,6 @@ The idea of a searchable design library inside a skill comes from [ui-ux-pro-max
 
 The list of generic-design signs was checked against [codexdesign.io](https://codexdesign.io/guides/ai-ui-design-tells) and [Capital & Compute](https://capitalandcompute.net/blog/fix-ai-slop-design/).
 
-[MIT](LICENSE). Fonts in the examples are under the SIL Open Font License.
+[MIT](LICENSE). Fonts in the examples are under the [SIL Open Font License](examples/FONT-LICENSES.txt). The pictures were rendered or drawn by code in this repo or by the agents that made the pages.
+
+Products and places in the library belong to their owners and are named as references. This project is not connected to them, and has no logos, fonts or files of theirs.

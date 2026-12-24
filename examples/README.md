@@ -27,4 +27,4 @@ On 24 December 2026, by Claude Sonnet in Claude Code, a new agent for each page,
 
 All names, people, prices, rooms, servers and patients are invented sample data. The universities in `student-rooms` exist, and the rooms do not. The light limits and pet warnings in `plant-shop` are the agent's estimates, so check them before you rely on them.
 
-The pages embed fonts under the SIL Open Font License 1.1.
+The pages embed fonts under the SIL Open Font License 1.1. Names and license text: [FONT-LICENSES.txt](FONT-LICENSES.txt).
