@@ -20,6 +20,7 @@ Split the job into questions, and find a reference for each:
 - **The page or screen:** who presents this kind of product best?
 - **The core interaction:** who solved this exact task? It may be in another industry.
 - **The world:** what do people in this field already recognize?
+- **Color and energy:** which product here, or next door, would people call good-looking? Note its main colors and how much of the screen they cover. Without this one, builds drift to gray: help pages and articles describe behavior and leave you to invent the looks. Brand guidelines, published design breakdowns and app store pages do give colors. Breakdowns by third parties are often generated, so treat their numbers as a hint unless the product's own site or a screenshot agrees.
 
 Two to four products in total. More than that averages out, which is how generic design happens. Give each one a job, such as "one for the booking flow, one for the landing page", so they never compete for the same decision.
 
@@ -35,13 +36,13 @@ Work down this list until you have evidence:
    node <this skill>/scripts/capture-reference.mjs https://example.com https://other.com
    ```
 
-   It saves screenshots and `measurements.md` to `.ui/references/<site>/`: type sizes, weights, tracking, colors by area, radii, buttons, section rhythm, durations and easing. Add `.ui/` to `.gitignore`.
+   It saves screenshots and `measurements.md` to `.ui/references/<site>/`: type sizes, weights, tracking, colors by area, radii, buttons, section rhythm, durations and easing. Add `.ui/references/` and `.ui/shots/` to `.gitignore`.
 2. **Open it in a browser tool** if you have one, and use it: hover, scroll, open menus, make it narrow. Apps behind a login need this, or the user's own screenshots.
 3. **Read about it.** Search for the company's design blog, case studies (Codrops, Apple's "Behind the Design"), published `DESIGN.md` breakdowns, help pages and changelogs with screenshots. Help pages explain interactions better than marketing pages do.
 
 If a site is blocked or shows a bot check, move down the list. Reading a page with a search or fetch tool you are allowed to use is fine; disguising a browser or getting past a check is not. Never describe a site from memory as if you had looked at it: products change, and memory is where the average comes from.
 
-**If you never got to see a reference**, you know its behavior but not its proportions. Say so in `DESIGN.md`, take only what the text states, set the sizes yourself from the craft guide, and ask the user for a screenshot when they are around. Do not present your own numbers as measured.
+**If you never got to see a reference**, you know its behavior but not its proportions. Say so in `DESIGN.md`, take only what the text states, set sizes and colors yourself with the craft guide (`../build-ui/references/craft.md`), which starts from the real things around the product, and ask the user for a screenshot when they are around. Do not present your own numbers as measured.
 
 **Look at the screenshots.** The numbers tell you what, only the picture tells you why.
 

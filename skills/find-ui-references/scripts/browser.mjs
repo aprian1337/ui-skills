@@ -51,7 +51,8 @@ export async function launchBrowser() {
 /** Accepts a URL or a path to a local HTML file. */
 export function toUrl(target) {
   if (/^[a-z]+:\/\//i.test(target)) return target;
-  if (existsSync(target)) return pathToFileURL(path.resolve(target)).href;
+  const [, file, hash = ""] = target.match(/^([^#]*)(#.*)?$/);
+  if (existsSync(file)) return pathToFileURL(path.resolve(file)).href + hash;
   return `https://${target}`;
 }
 

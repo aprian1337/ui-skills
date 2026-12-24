@@ -146,6 +146,43 @@ export function contrast() {
   return out;
 }
 
+/** Pairs of texts drawn on top of each other. Text hidden behind a sheet or a bar does not count. */
+export function collisions() {
+  const ui = window.__ui;
+  const items = [];
+  for (const el of document.querySelectorAll("body *")) {
+    if (el.closest("svg, [aria-hidden=true]") || !ui.ownText(el) || !ui.shown(el) || ui.visuallyHidden(el) || ui.inPreview(el) || ui.opacity(el) < 0.5) continue;
+    const lineHeight = parseFloat(getComputedStyle(el).fontSize);
+    for (const node of el.childNodes) {
+      if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) {
+        if (r.width < 4 || r.bottom < 0 || r.top > innerHeight) continue;
+        // Line boxes are taller than letters. Keep the band where letters are.
+        const middle = (r.top + r.bottom) / 2;
+        items.push({ el, left: r.left, right: r.right, top: middle - lineHeight * 0.33, bottom: middle + lineHeight * 0.33 });
+      }
+    }
+  }
+  const found = new Set();
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const [a, b] = [items[i], items[j]];
+      if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const [left, right] = [Math.max(a.left, b.left), Math.min(a.right, b.right)];
+      const [top, bottom] = [Math.max(a.top, b.top), Math.min(a.bottom, b.bottom)];
+      if (right - left < 3 || bottom - top < 3) continue;
+      const stack = document.elementsFromPoint((left + right) / 2, (top + bottom) / 2);
+      const [x, y] = [stack.indexOf(a.el), stack.indexOf(b.el)];
+      if (x < 0 || y < 0) continue;
+      const covered = stack.slice(0, Math.max(x, y)).some((layer) => ui.rgba(getComputedStyle(layer).backgroundColor)[3] > 0.5);
+      if (!covered) found.add(`${ui.name(a.el)} and ${ui.name(b.el)}`);
+    }
+  }
+  return [...found];
+}
+
 /** Layout problems that depend on the width. */
 export function layout({ phone }) {
   const ui = window.__ui;
@@ -331,7 +368,7 @@ export function tells() {
   const small = (el) => {
     const s = styles.get(el);
     const text = el.textContent.trim();
-    if (!s || !text || text.length > 48 || parseFloat(s.fontSize) > 15) return false;
+    if (!s || text.length < 3 || text.length > 48 || parseFloat(s.fontSize) > 15) return false;
     const deco = [el, ...el.querySelectorAll("*")].map((e) => styles.get(e)).filter(Boolean);
     return deco.some((d) => d.textTransform === "uppercase" || parseFloat(d.letterSpacing) > 0.6 || mono(d) || (parseFloat(d.borderTopLeftRadius) > 8 && (d.borderTopWidth !== "0px" || ui.rgba(d.backgroundColor)[3] > 0)));
   };
@@ -343,6 +380,8 @@ export function tells() {
       const b = styles.get(h);
       const text = part.textContent.trim();
       if (!a || !text || text === h.textContent.trim() || text.length < 2) continue;
+      // A much smaller hint or count inside the heading is a label, not an accented word.
+      if (parseFloat(a.fontSize) < parseFloat(b.fontSize) * 0.75) continue;
       // A quieter gray for a date or a count is ordinary hierarchy; a vivid color is decoration.
       const vividPart = a.color !== b.color && ui.hsl(ui.rgba(a.color))[1] > 0.3;
       if (vividPart || a.fontStyle !== b.fontStyle) {

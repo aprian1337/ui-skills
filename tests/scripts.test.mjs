@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -10,13 +11,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const check = path.join(root, "skills/check-ui/scripts/check-page.mjs");
 const scan = path.join(root, "skills/check-ui/scripts/scan-source.mjs");
 const capture = path.join(root, "skills/find-ui-references/scripts/capture-reference.mjs");
+const render = path.join(root, "skills/make-ui-images/scripts/render-object.mjs");
+const findImages = path.join(root, "skills/make-ui-images/scripts/find-images.mjs");
 const slop = path.join(root, "tests/fixtures/slop.html");
 const tide = path.join(root, "examples/tide-table");
 const temp = () => mkdtempSync(path.join(os.tmpdir(), "ui-skills-"));
 
-const run = (script, args, cwd) =>
+const run = (script, args, cwd, env = {}) =>
   new Promise((resolve) => {
-    execFile(process.execPath, [script, ...args], { cwd, encoding: "utf8" }, (error, stdout, stderr) =>
+    execFile(process.execPath, [script, ...args], { cwd, encoding: "utf8", env: { ...process.env, ...env } }, (error, stdout, stderr) =>
       resolve({ code: error?.code ?? 0, stdout, stderr })
     );
   });
@@ -27,11 +30,23 @@ test("the generic page is caught", async () => {
   assert.equal(code, 1);
   const rules = new Set(JSON.parse(stdout).findings.map((f) => f.rule));
   for (const rule of [
-    "contrast", "missing-image", "invisible-text", "sideways-scroll", "no-name", "dead-link", "missing-font", "no-lang",
+    "contrast", "text-overlap", "missing-image", "invisible-text", "sideways-scroll", "no-name", "dead-link", "missing-font", "no-lang",
     "no-focus-ring", "reduced-motion", "gradient-text", "purple-gradient", "glass", "eyebrow", "all-centered",
     "icon-card-grid", "filler-copy", "vague-action", "invented-proof", "emoji-chrome", "reveal-everything",
   ]) assert.ok(rules.has(rule), `${rule} was not reported`);
   assert.ok(existsSync(path.join(cwd, ".ui/shots")));
+});
+
+test("a screen filled with the default blue is caught, another color is not", async () => {
+  const cwd = temp();
+  const rules = async (name, color) => {
+    const file = path.join(cwd, `${name}.html`);
+    writeFileSync(file, `<!doctype html><html lang="en"><title>${name}</title><body style="margin:0"><main style="background:${color};color:#fff;min-height:100vh"><h1>Today</h1></main></body></html>`);
+    const { stdout } = await run(check, [file, "--json", "--widths", "1440", "--themes", "light"], cwd);
+    return JSON.parse(stdout).findings.map((f) => f.rule);
+  };
+  assert.ok((await rules("royal", "#2138b5")).includes("stock-blue"));
+  assert.ok(!(await rules("bottle", "#0f4a3c")).includes("stock-blue"));
 });
 
 test("the example page passes", async () => {
@@ -88,6 +103,51 @@ test("a reference is measured", async () => {
   assert.ok(existsSync(path.join(dir, "phone-1.png")));
 });
 
+test("an object is rendered from code", async () => {
+  const cwd = temp();
+  const { code, stderr } = await run(render, [path.join(root, "skills/make-ui-images/assets/object.example.mjs"), "--out", path.join(cwd, "cup.webp"), "--width", "400"], root);
+  assert.equal(code, 0, stderr);
+  const file = readFileSync(path.join(cwd, "cup.webp"));
+  assert.equal(file.toString("latin1", 8, 12), "WEBP");
+  assert.ok(file.length > 3000, "the picture looks empty");
+});
+
+// The image sites are played by a local server, with answers in the shape of the real ones.
+test("free pictures are found, filtered by license and credited", async () => {
+  const cwd = temp();
+  const photo = readFileSync(path.join(root, "docs/tide-desktop.jpg"));
+  const server = createServer((request, response) => {
+    const at = `http://localhost:${server.address().port}`;
+    const json = (body) => response.setHeader("content-type", "application/json").end(JSON.stringify(body));
+    const { pathname } = new URL(request.url, at);
+    if (pathname === "/v1/images/") return json({ results: [
+      { title: "Chalk | hands", creator: "Ana", license: "by", license_url: "https://creativecommons.org/licenses/by/2.0/", foreign_landing_url: "https://example.org/1", url: `${at}/a.jpg`, thumbnail: `${at}/a.jpg`, width: 3000, height: 2000, source: "flickr" },
+      { title: "Too small", creator: "Bo", license: "cc0", foreign_landing_url: "https://example.org/2", url: `${at}/a.jpg`, thumbnail: `${at}/a.jpg`, width: 300, height: 200 },
+    ] });
+    const info = (license, id) => ({ title: `File:Plate ${id}.jpg`, index: id, imageinfo: [{ url: `${at}/b.jpg`, thumburl: `${at}/b.jpg`, descriptionurl: `https://example.org/c${id}`, width: 2400, height: 1600, extmetadata: { LicenseShortName: { value: license }, Artist: { value: "<a href='#'>Cy</a>" } } }] });
+    if (pathname === "/w/api.php") return json({ query: { pages: { 1: info("Public domain", 1), 2: info("CC BY-SA 4.0", 2) } } });
+    return response.setHeader("content-type", "image/jpeg").end(photo);
+  });
+  await new Promise((resolve) => server.listen(0, resolve));
+  const base = `http://localhost:${server.address().port}`;
+  const env = { OPENVERSE_URL: base, COMMONS_URL: base };
+  try {
+    const search = await run(findImages, ["barbell", "--shape", "wide"], cwd, env);
+    assert.equal(search.code, 0, search.stderr);
+    const found = JSON.parse(readFileSync(path.join(cwd, ".ui/images/found.json"), "utf8"));
+    assert.deepEqual(found.map((p) => p.license).sort(), ["by", "pdm"]);
+    assert.ok(existsSync(path.join(cwd, ".ui/images/sheet.jpg")));
+    const taken = await run(findImages, ["--take", "1,2", "--to", "img", "--width", "800"], cwd, env);
+    assert.equal(taken.code, 0, taken.stderr);
+    const credits = readFileSync(path.join(cwd, "img/CREDITS.md"), "utf8");
+    assert.match(credits, /Chalk hands\]\(https:\/\/example\.org\/1\) \| Ana \| \[CC BY\]/);
+    assert.match(credits, /\| Cy \| Public domain/);
+    assert.equal(readdirSync(path.join(cwd, "img")).filter((f) => f.endsWith(".webp")).length, 2);
+  } finally {
+    server.close();
+  }
+});
+
 test("every skill has valid front matter and working links", () => {
   for (const name of readdirSync(path.join(root, "skills"))) {
     const dir = path.join(root, "skills", name);
@@ -97,6 +157,6 @@ test("every skill has valid front matter and working links", () => {
     const paths = [...text.matchAll(/\]\((?!https?:)([^)#]+)/g), ...text.matchAll(/`(\.\.\/[^`]+)`/g)].map((m) => m[1]);
     for (const target of paths) assert.ok(existsSync(path.join(dir, target)), `${name}: ${target} does not exist`);
   }
-  const [a, b] = ["check-ui", "find-ui-references"].map((s) => readFileSync(path.join(root, `skills/${s}/scripts/browser.mjs`), "utf8"));
-  assert.equal(a, b, "the two copies of browser.mjs differ");
+  const copies = ["check-ui", "find-ui-references", "make-ui-images"].map((s) => readFileSync(path.join(root, `skills/${s}/scripts/browser.mjs`), "utf8"));
+  assert.equal(new Set(copies).size, 1, "the copies of browser.mjs differ");
 });

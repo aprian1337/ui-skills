@@ -6,6 +6,14 @@ People come back to these screens every day, so speed, density and predictabilit
 
 Name the thing people work on: a video, an invoice, a patient, a route. That object gets the most space, and tools sit around it in the order they are used. A row of number tiles is rarely the object. Show a number only if someone acts on it, and put the action next to it.
 
+## Tools can have a face
+
+Used every day does not mean gray. People like opening tools with character: a calendar made of full color blocks, a training app with one huge number, a music player that takes the color of the cover.
+
+- Pick the one moment people come for and make it a picture: the day as a wall of blocks, the route on a map, the seats of a room drawn as seats.
+- Put strong color, large shapes and the drawing or photo there (craft.md, "A picture"). Keep tables, forms and settings calm around it.
+- Check craft.md on color before you settle for a neutral shell. A quiet reference such as Linear works because of its content and its details; taking only its gray leaves you with gray.
+
 ## Layouts that already work
 
 Find a real product with the same kind of object and copy its arrangement.
@@ -36,6 +44,10 @@ Find a real product with the same kind of object and copy its arrangement.
 | Empty | One sentence, one action, and if possible a sample to try |
 | Error | Next to what failed, in plain words, with a retry. Typed text is never lost |
 | Too much | Long names, 0 and 10,000 rows, missing pictures all still fit |
+
+## Sample data
+
+A new app needs data to be judged. Label it as sample data and use uneven, believable values. If the screen depends on the time of day, fix the clock at a busy moment and say so, or the first person to open it at night sees an empty day.
 
 ## Density
 

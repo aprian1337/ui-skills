@@ -79,6 +79,36 @@ async function walk(page, visit) {
   }
 }
 
+/** Counts color in what people see first. Reads the picture, so photos, drawings and blocks all count. */
+async function measureColor(png) {
+  const page = await browser.newPage();
+  const result = await page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = Object.assign(document.createElement("canvas"), { width: 240, height: 150 });
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0, 240, 150);
+    const { data: px } = context.getImageData(0, 0, 240, 150);
+    let vivid = 0;
+    let paper = 0;
+    let blue = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const [r, g, b] = [px[i], px[i + 1], px[i + 2]];
+      const spread = Math.max(r, g, b) - Math.min(r, g, b);
+      if (spread >= 60) vivid++;
+      // Royal blue to indigo: hue 220 to 265, strong, neither pale nor nearly black.
+      const hue = b === Math.max(r, g, b) && spread ? 240 + (60 * (r - g)) / spread : 0;
+      if (spread >= 90 && hue >= 220 && hue <= 265) blue++;
+      if (Math.min(r, g, b) > 225 && r - b >= 3 && r - b <= 30) paper++;
+    }
+    const total = px.length / 4;
+    return { vivid: (vivid / total) * 100, paper: (paper / total) * 100, blue: (blue / total) * 100 };
+  }, png.toString("base64"));
+  await page.close();
+  return result;
+}
+
 async function checkView(url, name, width, theme) {
   const { page, context, problems } = await openPage(url, { width, theme });
   const phone = width < 600;
@@ -94,9 +124,18 @@ async function checkView(url, name, width, theme) {
   const dimmed = new Set();
   await walk(page, async (i) => {
     if (i) await page.waitForTimeout(350);
-    if (i < 8) await page.screenshot({ path: path.join(dir, `${width}-${theme}-${i + 1}.png`) });
+    if (i < 8) {
+      const png = await page.screenshot({ path: path.join(dir, `${width}-${theme}-${i + 1}.png`) });
+      if (!i && width === Math.max(...widths)) {
+        const { vivid, paper, blue } = await measureColor(png);
+        if (vivid < 3) findings.add("tell", "colorless", "Almost no color on the first screen, so it looks unfinished rather than calm. Give color a real job and real area.", `${tag} ${name}: ${vivid.toFixed(1)}% of the picture`);
+        if (paper > 45) findings.add("tell", "warm-paper", "Most of the screen is warm off-white, the current default for tasteful AI design. Use a color this product owns, or plain white.", `${tag} ${name}: ${Math.round(paper)}% of the picture`);
+        if (blue > 12) findings.add("tell", "stock-blue", "Royal blue or indigo fills the screen, the color models pick when nobody chose one. Keep it only if it is the brand's own.", `${tag} ${name}: ${Math.round(blue)}% of the picture`);
+      }
+    }
     const result = await page.evaluate(probes.contrast);
     for (const line of result.fail) findings.add("broken", "contrast", "Text is too faint against its background.", `${tag} ${line}`);
+    for (const line of await page.evaluate(probes.collisions)) findings.add("broken", "text-overlap", "Two pieces of text run into each other.", `${tag} ${line}`);
     unknown += result.unknown;
     result.dimmed.forEach((line) => dimmed.add(line));
   });
@@ -159,8 +198,11 @@ async function checkContent(url) {
 
   // Last, because following links can change the view.
   const routes = new Map();
+  const follow = async (href) => routes.set(href, routes.get(href) || (await page.evaluate(probes.followHash, href)));
+  for (const { href } of result.unresolved) if (!routes.has(href)) await follow(href);
+  // The view that was already open changes nothing the first time. Try it again from another view.
+  if ([...routes.values()].some(Boolean)) for (const href of routes.keys()) await follow(href);
   for (const { href, text } of result.unresolved) {
-    if (!routes.has(href)) routes.set(href, await page.evaluate(probes.followHash, href));
     if (!routes.get(href)) findings.add("broken", "dead-link", "A link goes nowhere.", text);
   }
   await context.close();
@@ -222,8 +264,8 @@ let code = 0;
 try {
   for (const target of positional) {
     const url = toUrl(target);
-    const { hostname, pathname } = new URL(url);
-    const name = `${hostname}${pathname}`.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(-60) || "page";
+    const { hostname, pathname, hash } = new URL(url);
+    const name = `${hostname}${pathname}${hash}`.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(-60) || "page";
     say(`Checking ${url}`);
     await warmUp(url);
     // Layout does not change with the theme, so later themes run at the outer widths only.

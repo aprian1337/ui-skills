@@ -90,7 +90,8 @@ for (const file of files) {
     if (/outline:\s*(none|0)\b|\boutline-none\b/.test(line)) outlineOff.push(where);
     for (const raw of line.match(/(?<![\w&/#-])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b(?![\w-])/gi) ?? []) {
       // Outside CSS, "#123" is often an id or an issue number.
-      if (isStyle || /["'`\[:(]\s*#[0-9a-f]+/i.test(line)) count(colors, hexOf(raw), where);
+      const looksLikeId = raw.length < 7 && !/\d/.test(raw);
+      if (isStyle || (!looksLikeId && /["'`\[:(]\s*#[0-9a-f]+/i.test(line))) count(colors, hexOf(raw), where);
     }
     for (const m of line.matchAll(/border-radius:\s*([\d.]+)px|\brounded(?:-[a-z]{1,2})?-\[([\d.]+)px\]/g)) count(radii, +(m[1] ?? m[2]), where);
     for (const m of line.matchAll(/(?:transition|animation)[^;:]*:[^;]*?\b(\d*\.?\d+)(ms|s)\b/g)) count(durations, +m[1] * (m[2] === "s" ? 1000 : 1), where);

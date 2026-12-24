@@ -7,7 +7,7 @@ compatibility: The scripts need Node 20 or newer and Playwright with Chromium.
 
 # Build UI
 
-Generic UI is what you get when nobody chooses. Asked for "something modern", a model returns the average of everything it has seen. Banning the average only moves it: forbid purple gradients and you get cream paper with a serif, or black with acid green. More taste words do not help either.
+Generic UI is what you get when nobody chooses. Asked for "something modern", a model returns the average of everything it has seen. Banning the average only moves it: forbid purple gradients and you get cream paper with a serif, black with acid green, or warm gray with nothing on it. More taste words do not help either.
 
 What works is evidence. Find products that already solved this problem, work out the mechanism, and build that with the user's own content. Your taste is for choosing between references and noticing when the build falls short of them.
 
@@ -29,7 +29,7 @@ For a new page or a redesign, ask before you design. The user knows things no se
 
 1. **References:** "Which sites or apps should this feel like? Links or screenshots are best. If you have none, I will look for some that fit."
 2. **Direction:** offer two or three choices written for this product. Say what each would look like and name a real product that does it, because people can react to "dense and quiet, like Linear" but not to "modern". Always leave room for their own words.
-3. **Limits:** logo, colors, fonts or content that must be used, and anything they dislike.
+3. **Limits:** logo, colors, fonts, photos or content that must be used, and anything they dislike.
 4. **Only if it changes the work:** light or dark, how much motion, phone or desktop first.
 
 Then follow the answers:
@@ -60,7 +60,8 @@ Pages look generic mostly because they have nothing to show. Before styling, col
 
 - **Real output of the product:** run it, render it, screenshot it. A working piece of the product beats a picture of it.
 - **Real words:** the user's domain, plausible data with uneven lengths, names that fit the audience. Never invent customers, reviews, usage numbers, prices or promises. If a fact is missing, leave the block out and tell the user. Sample data inside a demo or an empty app is fine when the page says it is sample data.
-- **Images and type:** see [references/assets.md](references/assets.md) for free sources and licenses.
+- **Pictures:** use the `make-ui-images` skill (`../make-ui-images/SKILL.md`) to suggest, find or make them. A page or a main screen without any picture is usually the reason it looks dull. This includes tools.
+- **Type and icons:** see [references/assets.md](references/assets.md) for free sources and licenses.
 
 ### 6. Build
 
@@ -86,6 +87,7 @@ Say what you built, which references it follows and what came from each, what yo
 | --- | --- | --- |
 | Tidy but forgettable | Everything has the same size and weight | Make the one important thing two or three times bigger, and delete something next to it |
 | Looks like a template | Sections explain features instead of showing them | Replace the text with the feature working |
+| Correct but dull, one long gray list | Color is only in dots and links, and every row has the same shape | Read the color part of craft.md again. Give color whole blocks, and give the main screen a real picture with the `make-ui-images` skill |
 | Busy | Color, borders and labels all compete | Remove color from controls, then borders, then labels |
 | Reference looks better and you cannot say why | You copied the look, not the numbers | Measure both and compare sizes, weights, space and image area |
 | User says "still slop" | You are adjusting your own idea | Ask which site they wish it looked like, and go back to step 3. Do not polish |

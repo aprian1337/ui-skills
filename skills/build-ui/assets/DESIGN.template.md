@@ -28,7 +28,15 @@ Three to five rules that settle arguments. Each one must rule something out.
 | `line` | TODO | TODO | Dividers |
 | `accent` | TODO | TODO | <the only things that may use it> |
 
-Where strong color is allowed: <usually the content, not the controls>
+Where the colors come from: <the real things, places or products>
+
+How much: <which color covers which part of the first screen, in percent>
+
+Two palettes considered: <dominant hue A and hue B, and why the chosen one is harder to mistake for a competitor>
+
+## Picture
+
+<the one large object, photo or piece of real output on the main screen, what it is made of, and which data changes it>
 
 ## Type
 

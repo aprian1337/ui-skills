@@ -1,63 +1,63 @@
-# Front desk design
+# Gym desk design
 
-The next class and who is in it is read first; navigation and chrome stay quiet.
+The next class is noticed first: its spots on the floor, who is in, who is waiting. Everything else is quiet.
 
 ## References
-
-Read from published help pages and a design post. Live sites were blocked, so nothing was measured or seen; all sizes and colours below are our own.
+No product site could be opened (proxy refused teamup, wodify, pushpress, classpass), so nothing here is measured.
+Only text behaviour was taken; sizes and colors are our own, from craft.md.
 
 | Reference | What we took | Where it is used | How we know |
 | --- | --- | --- | --- |
-| [PushPress check-ins](https://help.pushpress.com/en/articles/14790640-core-check-ins-page-how-to-manage-daily-attendance) | Day picker, one block per class, roster with statuses, walk-in add, backfill past days, plan and billing alerts where staff act | Today | published help page |
-| [PushPress waitlist](https://help.pushpress.com/en/articles/2950397-waitlist) | First waitlisted person moves in by itself when a spot frees | Roster | published help page |
-| [TeamUp calendar](https://support.goteamup.com/the-calendar) | Week view; each class shows coach, occupancy, waitlist; cancelled is struck through | Week | published help page |
-| [Linear refresh](https://linear.app/now/behind-the-latest-design-refresh) | Dimmer sidebar, fewer and softer separators, warm low-saturation grey, few icons | Shell | published design post |
+| [Gymdesk dashboard](https://gymdesk.com/features/dashboard) | Overdue payments and quiet members sit on the home screen next to today's sessions | "Needs you" list | published feature page |
+| [Glofox class slide-out](https://support.glofox.com/hc/en-us/articles/46477725611796-Class-Slide-Out-Waiting-List) | A class opens as a panel; waitlisted people can be moved in or removed there | Class panel | help article |
+| [Momence waitlists](https://help.momence.com/en/articles/9222610-how-does-each-waitlist-setting-work) | First come: the first waitlisted person is added automatically when a spot opens | Cancelling a booking | help article |
 
 ## Principles
-
-1. A seat is a mark: every class shows its capacity as one segment per spot. No percentage tiles.
-2. A number appears only next to the thing you can do about it.
-3. Strong colour means class type or a problem, never decoration.
-4. Undo instead of confirm.
+1. One object per screen: the floor, the week, the roster. No row of KPI tiles.
+2. A number appears only next to the action it leads to.
+3. Color means class type (whole block) or the floor; controls stay neutral apart from one yellow button.
+4. Every change can be undone; no confirm boxes.
 
 ## Color
-
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `canvas` | #f4f3f0 | #141412 | Page |
-| `surface` | #fdfdfb | #1d1d1a | Roster, dialogs |
-| `muted` | #e9e7e2 | #272723 | Fields, quiet buttons, empty seats |
-| `ink` | #171714 | #f1efe9 | Text, filled buttons, checked-in seats |
-| `ink-secondary` | #5d5b54 | #aca99f | Supporting text |
-| `line` | #dedcd5 | #31312c | Dividers |
-| `accent` | #1d55c4 | #86adff | Selection, focus, links |
-| `alert` | #b3261e | #ff9a8f | Failed payment, cancelled |
-| `plate-red/blue/yellow/green` | #d0392e #2765d8 #c99500 #2b8a57 | same | Class type only (competition plate colours) |
+| canvas | #f6f7f5 | #101512 | Page |
+| surface | #ffffff | #19201c | Panels |
+| muted | #e9ede9 | #232c27 | Fields, quiet buttons |
+| ink | #10221a | #edf2ee | Text |
+| ink-2 | #506058 | #a3b2a9 | Supporting text |
+| line | #d9dfda | #2d3831 | Dividers |
+| turf | #14533c | #175c41 | Floor block, sidebar |
+| plate | #f2bb30 | #f2bb30 | Primary button, checked-in spot |
+| strength/conditioning/mobility/olympic | #b93a2b / #f2bb30 / #a9d5bc / #a8cbe0 | same, slightly dimmed | Class blocks |
+
+Where the colors come from: sled turf, lifting chalk, competition kettlebells and bumper plates.
+How much: turf about 45% of the first desktop screen, chalk white 45%, class colors 8%, yellow 2%.
+Two palettes considered: bumper-plate yellow dominant with rubber black (too close to the black-and-acid default) and turf green dominant (chosen: it is the floor itself).
+
+## Picture
+The floor of the selected class, drawn as spots, with a rendered competition kettlebell in the class color (32 strength, 16 conditioning, 24 mobility, 12 olympic). Spots change with bookings and check-ins.
 
 ## Type
-
 | Role | Family | Size | Weight | Line height | Tracking |
 | --- | --- | --- | --- | --- | --- |
-| Display (class time) | Archivo, width 68% | 72px (56 phone) | 750 | 0.9 | -0.01em |
-| Heading | Archivo, width 80% | 30px | 700 | 1.05 | -0.01em |
-| Body | Archivo | 14px (16 inputs) | 420 | 1.45 | 0 |
-| Control | Archivo | 13px | 600 | 1 | 0 |
+| Display (time) | Archivo, width 70% | 104px (72 phone) | 800 | 0.9 | -0.01em |
+| Heading | Archivo, width 85% | 24px | 750 | 1.15 | -0.01em |
+| Body | Archivo | 14px | 400 | 1.5 | 0 |
+| Control | Archivo | 14px | 600 | 1 | 0 |
 
 ## Shape and layout
-
-- Radius: 6 field and button, 12 panel and dialog, 99 pills and seats.
-- Sidebar 208px, class list fluid, roster 440px. Phone: bottom tabs, roster as a full sheet.
+- Radius: field 8px, card 14px, floor 22px, pill 999px
+- Desktop: 216px sidebar, fluid main, max 1240px, 32px padding. Phone: 16px padding, bottom bar, floor first, panels become full-width sheets, week becomes a day picker and list.
 
 ## Motion
-
 | Duration | Easing | Use |
 | --- | --- | --- |
 | 120ms | ease-out | Hover and press |
-| 240ms | cubic-bezier(0.22,1,0.36,1) | Sheet, toast, dialog |
-| 300ms | cubic-bezier(0.34,1.56,0.64,1) | A seat filling when someone checks in, books or moves up |
+| 260ms | cubic-bezier(.22,1,.36,1) | Panel entry |
+| 280ms | cubic-bezier(.34,1.56,.64,1) | A spot popping when someone checks in |
 
-With reduced motion: final state, no movement.
+With reduced motion: no movement, state changes at once.
 
 ## Words
-
-Front-desk language: "Check in", "Book", "Spot", "Waitlist". No "seamless", "insights", "elevate".
+Plain verbs ("Check in", "Book", "Mark paid"). No invented prices. Data is labelled sample data.
