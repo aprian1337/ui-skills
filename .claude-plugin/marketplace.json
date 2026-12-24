@@ -1,0 +1,13 @@
+{
+  "name": "aprian1337-ui",
+  "description": "UI and UX skills by aprian1337",
+  "owner": { "name": "Dwiky", "url": "https://github.com/aprian1337" },
+  "plugins": [
+    {
+      "name": "ui-skills",
+      "source": "./",
+      "description": "Build web UI from real references instead of AI defaults, with scripts that measure references and check the result.",
+      "category": "design"
+    }
+  ]
+}

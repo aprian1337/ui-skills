@@ -1,0 +1,9 @@
+{
+  "name": "ui-skills",
+  "version": "1.0.0",
+  "description": "Build web UI from real references instead of AI defaults: find and measure references, build, add motion, and check the result in a browser.",
+  "author": { "name": "Dwiky", "url": "https://github.com/aprian1337" },
+  "repository": "https://github.com/aprian1337/ui-skills",
+  "license": "MIT",
+  "keywords": ["ui", "ux", "design", "frontend", "motion", "accessibility"]
+}

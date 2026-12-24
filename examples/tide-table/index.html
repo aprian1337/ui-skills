@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Water: when can you cross the bar?</title>
+<meta name="description" content="See when there is enough water over the harbor bar for your boat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23bfe1ee'/%3E%3Cpath d='M0 20c8-12 14 8 32-4v9a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%231d6a80'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="sea" aria-label="Water over the bar today">
+    <header class="wrap top">
+      <p class="brand">Low Water</p>
+      <button type="button" class="now-button" id="back" hidden>Back to now</button>
+    </header>
+    <div class="wrap answer">
+      <h1 id="answer" aria-live="polite">Reading the tide</h1>
+      <p id="detail"></p>
+    </div>
+    <div class="chart" id="chart">
+      <svg id="curve" preserveAspectRatio="none" aria-hidden="true">
+        <path id="water"></path>
+      </svg>
+      <p class="need" id="need" aria-hidden="true"><span></span></p>
+      <div id="turns" aria-hidden="true"></div>
+      <div class="head" id="head" aria-hidden="true"><i></i></div>
+      <input type="range" id="scrub" min="0" max="1439" step="5" aria-label="Time of day">
+    </div>
+  </section>
+
+  <section class="wrap boat">
+    <h2>How deep is your boat?</h2>
+    <div>
+      <label for="draught">Draught <output id="draughtValue" for="draught"></output></label>
+      <input type="range" id="draught" min="0.4" max="2.6" step="0.1" value="1.4">
+      <p>The bar dries at 1.2 m above chart level. We keep half a meter under your keel and work out the rest.</p>
+    </div>
+  </section>
+
+  <section class="wrap week">
+    <h2>This week’s crossings</h2>
+    <ol id="week"></ol>
+    <p class="fine">Sample tides, calculated for a harbor that does not exist. Do not navigate with them.</p>
+  </section>
+</main>
+<script src="tide.js"></script>
+</body>
+</html>

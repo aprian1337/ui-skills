@@ -1,0 +1,60 @@
+# <product name> design
+
+<one sentence: what a visitor should notice first, and what stays quiet so they do>
+
+## References
+
+Copy how these products solve a problem. Never copy their logos, artwork or text.
+
+| Reference | What we took | Where it is used | How we know |
+| --- | --- | --- | --- |
+| [<product>](https://TODO) | <mechanism, with numbers> | <screen or section> | <measured, screenshot, or published breakdown> |
+| [<product>](https://TODO) | <mechanism, with numbers> | <screen or section> | <measured, screenshot, or published breakdown> |
+
+## Principles
+
+Three to five rules that settle arguments. Each one must rule something out.
+
+1. <rule>
+
+## Color
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `canvas` | TODO | TODO | Page |
+| `muted` | TODO | TODO | Fields, quiet buttons |
+| `ink` | TODO | TODO | Text |
+| `ink-secondary` | TODO | TODO | Supporting text |
+| `line` | TODO | TODO | Dividers |
+| `accent` | TODO | TODO | <the only things that may use it> |
+
+Where strong color is allowed: <usually the content, not the controls>
+
+## Type
+
+| Role | Family | Size | Weight | Line height | Tracking |
+| --- | --- | --- | --- | --- | --- |
+| Display | TODO | TODO | TODO | TODO | TODO |
+| Heading | TODO | TODO | TODO | TODO | TODO |
+| Body | TODO | TODO | TODO | TODO | TODO |
+| Control | TODO | TODO | TODO | TODO | TODO |
+
+## Shape and layout
+
+- Radius by size of the thing: <field, card, panel, pill>
+- Page width and side padding: <desktop, phone>
+- What changes on a phone: <what moves, what becomes a sheet or bar, what goes away>
+
+## Motion
+
+| Duration | Easing | Use |
+| --- | --- | --- |
+| TODO | TODO | Hover and press |
+| TODO | TODO | Panels and state changes |
+| TODO | TODO | <the one signature moment> |
+
+With reduced motion: <what people see instead>
+
+## Words
+
+<how the product talks, and words it never uses>
