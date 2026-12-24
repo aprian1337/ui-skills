@@ -1,0 +1,24 @@
+name: The result still looks generic
+description: You used the skills and the page still looks like every other AI page
+labels: [result]
+body:
+  - type: textarea
+    attributes:
+      label: Your request
+      description: The exact words you gave the agent, and your answers to its questions
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Screenshots
+      description: The result, and a site you wish it looked like
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code, Sonnet
+  - type: textarea
+    attributes:
+      label: DESIGN.md
+      description: The one the agent wrote, if there is one

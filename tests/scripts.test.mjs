@@ -43,6 +43,15 @@ test("the example page passes", async () => {
   assert.equal(source.code, 0, source.stdout);
 });
 
+test("the before and after pages differ the way the README says", async () => {
+  const pages = ["coffee-landing", "gym-dashboard"].flatMap((name) => ["without", "with"].map((kind) => [name, kind]));
+  await Promise.all(pages.map(async ([name, kind]) => {
+    const file = path.join(root, "examples/before-after", name, `${kind}.html`);
+    const { stdout } = await run(check, [file, "--json", "--widths", "390,1440", "--themes", "light"], temp());
+    assert.equal(JSON.parse(stdout).pass, kind === "with", `${name}/${kind}: ${stdout}`);
+  }));
+});
+
 test("a tell can be allowed with a reason, and only with one", async () => {
   const cwd = temp();
   const args = [slop, "--json", "--widths", "1440", "--themes", "light"];

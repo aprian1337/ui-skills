@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasira — The cashier app for small coffee shops</title>
+<meta name="description" content="Kasira helps small coffee shops take orders, accept payments and track sales from one simple app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf6ef;--paper:#fff;--espresso:#2a1a12;--muted:#7a675b;--caramel:#c67c3b;--caramel-dark:#a8622a;--line:#eadfd2;--green:#2f8f5b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--espresso);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,239,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Fraunces,serif}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--espresso);color:var(--cream);display:grid;place-items:center;font-style:normal;font-size:18px}
+.links{display:flex;gap:32px;font-size:15px;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--espresso)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;border:1.5px solid transparent;transition:.2s;cursor:pointer}
+.btn-primary{background:var(--caramel-dark);color:#fff;box-shadow:0 8px 20px -8px rgba(168,98,42,.7)}
+.btn-primary:hover{background:#8d5020;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);background:var(--paper)}
+.btn-ghost:hover{border-color:var(--espresso)}
+nav .btn{padding:9px 18px}
+.hero{padding:80px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.pill{display:inline-block;background:#f3e4d2;color:var(--caramel-dark);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;margin-bottom:20px}
+h1{font-size:clamp(40px,5.4vw,66px);margin-bottom:20px}
+h1 em{color:var(--caramel-dark);font-style:normal}
+.lead{font-size:18px;color:var(--muted);max-width:470px;margin-bottom:32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:16px;font-size:13px;color:var(--muted)}
+.pos{background:var(--espresso);padding:12px;border-radius:28px;box-shadow:0 40px 70px -30px rgba(42,26,18,.55)}
+.screen{background:var(--cream);border-radius:18px;display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden;min-height:400px}
+.menu{padding:18px}
+.menu h4,.order h4{font-size:13px;margin-bottom:12px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.15s}
+.item:hover{border-color:var(--caramel);transform:translateY(-2px)}
+.item:active{transform:scale(.97)}
+.item span{display:block;font-size:26px}
+.item b{display:block;font-size:13px}
+.item small{color:var(--muted)}
+.order{background:var(--paper);border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column}
+#lines{list-style:none;flex:1;font-size:13px;max-height:240px;overflow:auto}
+#lines li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:12px 0}
+#pay{border:0;background:var(--caramel-dark);color:#fff;border-radius:12px;padding:12px;font:600 14px Inter,sans-serif;cursor:pointer}
+#pay.done{background:var(--green)}
+.hint{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+section{padding:96px 0}
+.head{text-align:center;max-width:600px;margin:0 auto 52px}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+.head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(42,26,18,.3)}
+.icon{width:48px;height:48px;border-radius:14px;background:#f3e4d2;display:grid;place-items:center;font-size:23px;margin-bottom:18px}
+h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.dark{background:var(--espresso);color:var(--cream)}
+.dark .head p,.dark .step p{color:#cbb8aa}
+.step{border-top:1px solid #56413a;padding-top:24px}
+.step b{display:block;color:#e6a466;font:700 40px Fraunces,serif;margin-bottom:10px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:22px;justify-content:center}
+.price{font:700 48px Fraunces,serif;margin:10px 0}
+.price small{font:500 15px Inter,sans-serif;color:var(--muted)}
+.card ul{list-style:none;margin:18px 0 26px;font-size:15px}
+.card li{padding:6px 0}
+.card li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.featured{border:2px solid var(--caramel)}
+.card .btn{width:100%;text-align:center}
+.faq{max-width:720px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin-top:10px}
+.cta{background:linear-gradient(135deg,#a8622a,#6d3a1b);color:#fff;border-radius:32px;text-align:center;padding:68px 24px}
+.cta p{opacity:.9;margin-bottom:28px}
+.cta .btn{background:#fff;color:var(--espresso)}
+footer{padding:40px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.links{display:none}section{padding:68px 0}.hero{padding:48px 0 64px}}
+@media(max-width:620px){.screen{grid-template-columns:1fr}.order{border-left:0;border-top:1px solid var(--line)}.plans{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo"><i>K</i>Kasira</a>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <a href="#pricing" class="btn btn-primary">Start free</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill">☕ Made for small coffee shops</span>
+        <h1>Ring up orders before the <em>milk is steamed.</em></h1>
+        <p class="lead">Kasira is the simple cashier app that takes orders, accepts payments and shows you what's selling, all on the tablet or phone you already have.</p>
+        <div class="actions">
+          <a href="#pricing" class="btn btn-primary">Start free</a>
+          <a href="#how" class="btn btn-ghost">See how it works</a>
+        </div>
+        <p class="note">No card required. No special hardware.</p>
+      </div>
+      <div>
+        <div class="pos">
+          <div class="screen">
+            <div class="menu">
+              <h4>Menu</h4>
+              <div class="items">
+                <button class="item" data-n="Espresso" data-p="2.50"><span>☕</span><b>Espresso</b><small>$2.50</small></button>
+                <button class="item" data-n="Latte" data-p="4.00"><span>🥛</span><b>Latte</b><small>$4.00</small></button>
+                <button class="item" data-n="Iced Coffee" data-p="3.75"><span>🧊</span><b>Iced Coffee</b><small>$3.75</small></button>
+                <button class="item" data-n="Matcha" data-p="4.50"><span>🍵</span><b>Matcha</b><small>$4.50</small></button>
+                <button class="item" data-n="Croissant" data-p="3.25"><span>🥐</span><b>Croissant</b><small>$3.25</small></button>
+                <button class="item" data-n="Cookie" data-p="2.00"><span>🍪</span><b>Cookie</b><small>$2.00</small></button>
+              </div>
+            </div>
+            <div class="order">
+              <h4>Current order</h4>
+              <ul id="lines" aria-live="polite"></ul>
+              <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+              <button id="pay">Charge</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">Try it: tap a drink, then charge.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head reveal"><h2>Everything your counter needs</h2><p>Nothing it doesn't. Kasira keeps the line moving and the books tidy.</p></div>
+      <div class="grid">
+        <div class="card reveal"><div class="icon">⚡</div><h3>Fast ordering</h3><p>Sizes, oat milk, extra shot: add modifiers in a tap and keep your regulars' favourites up front.</p></div>
+        <div class="card reveal"><div class="icon">💳</div><h3>Flexible payments</h3><p>Record cash, card and QR payments, split a bill and send a digital receipt.</p></div>
+        <div class="card reveal"><div class="icon">📦</div><h3>Stock alerts</h3><p>Beans, milk and cups count down as you sell, so you restock before you run out.</p></div>
+        <div class="card reveal"><div class="icon">📊</div><h3>Daily reports</h3><p>See sales, best sellers and busy hours at closing time without a spreadsheet.</p></div>
+        <div class="card reveal"><div class="icon">📶</div><h3>Works offline</h3><p>Wi-Fi dropped? Keep taking orders. Everything syncs when you're back online.</p></div>
+        <div class="card reveal"><div class="icon">👥</div><h3>Staff logins</h3><p>Give each barista a PIN and know who opened, sold and closed the till.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="dark">
+    <div class="wrap">
+      <div class="head reveal"><h2>Open for business in an afternoon</h2><p>Three steps, no installer visit.</p></div>
+      <div class="grid">
+        <div class="step reveal"><b>1</b><h3>Add your menu</h3><p>Type in your drinks and pastries with prices and options.</p></div>
+        <div class="step reveal"><b>2</b><h3>Invite your team</h3><p>Create a PIN for each person behind the counter.</p></div>
+        <div class="step reveal"><b>3</b><h3>Start selling</h3><p>Tap, charge, done. Check the day's numbers from your phone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head reveal"><h2>Simple pricing</h2><p>Start free and upgrade when your shop gets busier.</p></div>
+      <div class="plans">
+        <div class="card reveal"><h3>Starter</h3><div class="price">$0 <small>/ month</small></div><p>For carts and new shops.</p><ul><li>1 device</li><li>Up to 50 menu items</li><li>Daily sales summary</li></ul><a href="#start" class="btn btn-ghost">Choose Starter</a></div>
+        <div class="card featured reveal"><h3>Shop</h3><div class="price">$12 <small>/ month</small></div><p>For busy neighbourhood cafés.</p><ul><li>Unlimited devices and items</li><li>Stock alerts and staff PINs</li><li>Full reports and export</li></ul><a href="#start" class="btn btn-primary">Choose Shop</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="head reveal"><h2>Questions</h2></div>
+      <details><summary>What devices does Kasira run on?</summary><p>Android and iOS tablets and phones.</p></details>
+      <details><summary>Do I need a receipt printer?</summary><p>No. You can send digital receipts, or connect a Bluetooth thermal printer if you prefer paper.</p></details>
+      <details><summary>Can I cancel any time?</summary><p>Yes. Plans are monthly, and you can export your sales data before you leave.</p></details>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="cta reveal"><h2>Your next rush, sorted.</h2><p>Set up your menu today and sell with Kasira tomorrow morning.</p><a href="mailto:hello@example.com?subject=Kasira%20early%20access" class="btn">Get early access</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="year">2026</span> Kasira</span><span>Made for people who make coffee.</span></div></footer>
+
+<script>
+const order = new Map(), lines = document.getElementById('lines'), total = document.getElementById('total'), pay = document.getElementById('pay');
+let timer;
+function render(){
+  lines.innerHTML = [...order].map(([n,o]) => `<li><span>${o.q}× ${n}</span><b>$${(o.q*o.p).toFixed(2)}</b></li>`).join('') || '<li>No items yet</li>';
+  total.textContent = '$' + [...order.values()].reduce((s,o) => s+o.q*o.p, 0).toFixed(2);
+}
+function add(n,p){
+  clearTimeout(timer); pay.classList.remove('done'); pay.textContent = 'Charge';
+  const o = order.get(n) || {q:0,p}; o.q++; order.set(n,o); render();
+}
+document.querySelectorAll('.item').forEach(b => b.addEventListener('click', () => add(b.dataset.n, +b.dataset.p)));
+pay.addEventListener('click', () => {
+  if(!order.size) return;
+  pay.textContent = '✓ Paid ' + total.textContent; pay.classList.add('done');
+  order.clear();
+  timer = setTimeout(() => { pay.classList.remove('done'); pay.textContent = 'Charge'; render(); }, 1600);
+});
+add('Latte',4); add('Croissant',3.25);
+document.getElementById('year').textContent = new Date().getFullYear();
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

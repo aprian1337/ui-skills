@@ -1,0 +1,22 @@
+name: A check is wrong
+description: A script reports something that is fine, or misses something broken
+labels: [check]
+body:
+  - type: input
+    attributes:
+      label: Rule
+      placeholder: dead-link
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Smallest page that shows it
+      description: HTML and CSS we can run
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What the script said, and what it should say
+    validations:
+      required: true

@@ -86,6 +86,9 @@ async function checkView(url, name, width, theme) {
   const dir = path.join(outRoot, name);
   mkdirSync(dir, { recursive: true });
   canvasColors[theme] = await page.evaluate(probes.pageColor);
+  if (!(await page.evaluate(probes.firstAction))) {
+    findings.add("note", "no-first-action", "Nothing to press or type into on the first screen. Can people see what to do?", tag);
+  }
   const reveals = await page.evaluate(probes.pendingReveals);
   let unknown = 0;
   const dimmed = new Set();
@@ -142,7 +145,8 @@ async function checkContent(url) {
     if (chrome && EMOJI.test(text)) findings.add("tell", "emoji-chrome", "Emoji in headings or controls. Use an icon set, or nothing.", `"${text.slice(0, 50)}"`);
   }
 
-  // Keyboard: tab through the first controls.
+  // Keyboard: tab through the first controls, from the top.
+  await page.evaluate(() => (scrollTo(0, 0), document.activeElement?.blur()));
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important}" });
   const visited = new Set();
   for (let i = 0; i < 40; i++) {
@@ -151,6 +155,13 @@ async function checkContent(url) {
     if (!state || visited.has(state.key)) break;
     visited.add(state.key);
     if (!state.visible) findings.add("broken", "no-focus-ring", "Nothing changes when the keyboard reaches this control.", state.label);
+  }
+
+  // Last, because following links can change the view.
+  const routes = new Map();
+  for (const { href, text } of result.unresolved) {
+    if (!routes.has(href)) routes.set(href, await page.evaluate(probes.followHash, href));
+    if (!routes.get(href)) findings.add("broken", "dead-link", "A link goes nowhere.", text);
   }
   await context.close();
 }

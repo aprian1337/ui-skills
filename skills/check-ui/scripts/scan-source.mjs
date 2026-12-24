@@ -108,7 +108,7 @@ const realTimes = [...durations.keys()].filter((d) => d >= 60 && d < 1000);
 if (realTimes.length > 7) findings.add("note", "duration-sprawl", "Many different durations. Pick 3 or 4.", realTimes.sort((a, b) => a - b).join(", "));
 
 // The design record.
-const designFile = options.design ?? "DESIGN.md";
+const designFile = options.design ?? ["DESIGN.md", ".ui/DESIGN.md"].find(existsSync) ?? "DESIGN.md";
 if (!existsSync(designFile)) {
   findings.add("tell", "no-design-record", "There is no DESIGN.md, so nobody can tell what was chosen and why.", designFile);
 } else {

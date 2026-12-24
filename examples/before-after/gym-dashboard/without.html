@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulseFit — Gym Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d17;--card:#141729;--card2:#1b1f36;--line:#262b47;--text:#eef0fb;--muted:#8d93b5;--a:#7c5cff;--b:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--text);min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,#7c5cff33,transparent),radial-gradient(700px 500px at 0% 110%,#22d3ee22,transparent),var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:24px 16px;background:#10121fcc;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin:0 8px 28px}
+.logo i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,var(--a),var(--b))}
+nav button{display:flex;gap:10px;width:100%;border:0;background:none;color:var(--muted);padding:11px 14px;border-radius:12px;font-weight:600;margin-bottom:4px;text-align:left}
+nav button:hover{background:var(--card2);color:var(--text)}
+nav button.on{background:linear-gradient(90deg,#7c5cff44,#22d3ee18);color:var(--text)}
+main{padding:28px 32px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:26px;letter-spacing:-.02em}
+h2{font-size:15px;margin-bottom:14px}
+.muted{color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--card2);padding:9px 16px;border-radius:11px;font-weight:600}
+.btn:hover{filter:brightness(1.2)}
+.btn.primary{border:0;background:linear-gradient(135deg,var(--a),#5b8cff)}
+.btn.sm{padding:5px 11px;font-size:12px}
+.btn.danger{color:var(--bad)}
+.grid{display:grid;gap:18px}
+.stats{grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+.card{background:linear-gradient(180deg,#171a2eee,#121528ee);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat b{display:block;font-size:30px;font-weight:800;margin:4px 0}
+.two{grid-template-columns:1.6fr 1fr;margin-bottom:18px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:190px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:12px;color:var(--muted)}
+.bar div{width:100%;max-width:42px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--a),#22d3ee88);min-height:3px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .grow{flex:1;min-width:0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:#ffffff12;white-space:nowrap}
+.Active{color:var(--ok);background:#34d3991c}.Expiring{color:var(--warn);background:#fbbf241c}.Expired{color:var(--bad);background:#fb71851c}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 13px;outline:0}
+input:focus,select:focus{border-color:var(--a)}
+.tools input{flex:1;min-width:180px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:8px 10px}
+td{padding:11px 10px;border-top:1px solid var(--line)}
+.who{display:flex;gap:12px;align-items:center}
+.days{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto}
+.days button{min-width:72px}
+.classes{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.class{border-top:3px solid var(--c)}
+.meter{height:7px;border-radius:9px;background:#ffffff12;overflow:hidden;margin:12px 0 8px}
+.meter div{height:100%;background:var(--c)}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+dialog{margin:auto;width:min(440px,92vw);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:24px}
+dialog::backdrop{background:#05060dbb;backdrop-filter:blur(4px)}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:12px 0 0}
+label input,label select{display:block;width:100%;margin-top:5px;color:var(--text)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#toast{position:fixed;bottom:24px;right:24px;background:var(--card2);border:1px solid var(--a);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:none}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}aside{position:static;height:auto;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.logo{margin-bottom:10px}nav{display:flex;gap:4px}nav button{justify-content:center;padding:9px}main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><i>⚡</i>PulseFit</div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <header>
+      <div><h1 id="title"></h1><div class="muted" id="sub"></div></div>
+      <button class="btn primary" data-act="edit">+ Add member</button>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const KEY='pulsefit-v1', DAY=864e5;
+const PLANS={Basic:29,Plus:49,Unlimited:79};
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const today=new Date(); today.setHours(0,0,0,0);
+const todayIdx=(today.getDay()+6)%7;
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const after=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function seed(){
+  const names=['Ava Thompson','Liam Carter','Maya Patel','Noah Kim','Sofia Reyes','Ethan Brooks','Zara Ahmed','Lucas Moreau','Isla Bennett','Owen Walsh','Priya Nair','Mateo Silva','Chloe Martin','Jonah Fischer','Amara Okafor','Felix Lund','Hana Sato','Diego Ruiz','Nora Quinn','Theo Laurent','Leila Haddad','Ruben Vos','Ivy Chen','Marcus Hill'];
+  const members=names.map((name,i)=>({id:i+1,name,email:name.toLowerCase().replace(' ','.')+'@example.com',plan:Object.keys(PLANS)[i%3],expires:after(i%9==4?-6:i%6==2?3+i%5:20+i*7%300)}));
+  const types=[['HIIT Blast','Coach Dani','#fb7185'],['Power Yoga','Coach Mei','#34d399'],['Strength Lab','Coach Ray','#7c5cff'],['Spin','Coach Jo','#22d3ee'],['Boxing','Coach Sam','#fbbf24']];
+  const classes=[];let id=1;
+  DAYS.forEach((_,day)=>['07:00','12:15','18:30'].slice(0,day>4?2:3).forEach((time,k)=>{
+    const [name,coach,color]=types[(day+k*2)%5];
+    const cap=[12,15,10][k], n=Math.min(cap,4+(id*5)%12);
+    classes.push({id,day,time,name,coach,color,cap,booked:Array.from({length:n},(_,j)=>(id*3+j)%24+1)});id++;
+  }));
+  return {members,classes};
+}
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))}catch{}
+db=db||seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}};
+
+let tab='overview', day=todayIdx, q='', filter='All';
+const $=s=>document.querySelector(s);
+const status=m=>{const d=Math.round((new Date(m.expires+'T00:00')-today)/DAY);return d<0?'Expired':d<=14?'Expiring':'Active'};
+const member=id=>db.members.find(m=>m.id===id);
+const avatar=m=>`<span class="av" style="background:hsl(${m.id*47%360} 60% 32%)">${esc(m.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(''))}</span>`;
+const nice=s=>new Date(s+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+const views={
+overview(){
+  const live=db.members.filter(m=>status(m)!='Expired');
+  const attention=db.members.filter(m=>status(m)!='Active').sort((a,b)=>a.expires.localeCompare(b.expires));
+  const todays=db.classes.filter(c=>c.day===todayIdx);
+  const counts=DAYS.map((_,i)=>db.classes.filter(c=>c.day===i).reduce((s,c)=>s+c.booked.length,0));
+  const max=Math.max(1,...counts);
+  const cap=db.classes.reduce((s,c)=>s+c.cap,0), total=counts.reduce((a,b)=>a+b,0);
+  const stat=(l,v,n)=>`<div class="card stat"><span class="muted">${l}</span><b>${v}</b><small class="muted">${n}</small></div>`;
+  return `<div class="grid stats">
+    ${stat('Current members',live.length,db.members.length+' on record')}
+    ${stat('Monthly revenue','$'+live.reduce((s,m)=>s+PLANS[m.plan],0).toLocaleString('en-US'),'from current plans')}
+    ${stat('Bookings this week',total,Math.round(total/(cap||1)*100)+'% of spots filled')}
+    ${stat('Need renewal',attention.length,'expired or ending within 14 days')}
+  </div>
+  <div class="grid two">
+    <section class="card"><h2>Bookings by day</h2><div class="bars">${counts.map((c,i)=>`<div class="bar"><span>${c}</span><div style="height:${c/max*80}%;${i===todayIdx?'':'opacity:.55'}"></div>${DAYS[i]}</div>`).join('')}</div></section>
+    <section class="card"><h2>Today's classes</h2>${todays.map(c=>`<div class="row"><b>${c.time}</b><div class="grow"><b>${c.name}</b><div class="muted">${c.coach}</div></div><button class="btn sm" data-act="roster" data-id="${c.id}">${c.booked.length}/${c.cap}</button></div>`).join('')||'<p class="muted">No classes today.</p>'}</section>
+  </div>
+  <section class="card"><h2>Renewals to follow up</h2>${attention.map(m=>`<div class="row">${avatar(m)}<div class="grow"><b>${esc(m.name)}</b><div class="muted">${m.plan} · ${nice(m.expires)}</div></div><span class="tag ${status(m)}">${status(m)}</span><button class="btn sm" data-act="renew" data-id="${m.id}">Renew 30 days</button></div>`).join('')||'<p class="muted">Everyone is up to date.</p>'}</section>`;
+},
+members(){
+  return `<section class="card"><div class="tools"><input id="q" placeholder="Search name or email" aria-label="Search members" value="${esc(q)}">
+  <select id="filter" aria-label="Filter by status">${['All','Active','Expiring','Expired'].map(f=>`<option ${f===filter?'selected':''}>${f}</option>`).join('')}</select></div>
+  <div class="scroll"><table><thead><tr><th>Member</th><th>Plan</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody id="rows">${rows()}</tbody></table></div></section>`;
+},
+classes(){
+  const list=db.classes.filter(c=>c.day===day);
+  return `<div class="days">${DAYS.map((d,i)=>`<button class="btn ${i===day?'primary':''}" data-act="day" data-id="${i}">${d}</button>`).join('')}</div>
+  <div class="grid classes">${list.map(c=>`<article class="card class" style="--c:${c.color}">
+    <div class="between"><b>${c.time}</b><span class="tag ${c.booked.length>=c.cap?'Expired':'Active'}">${c.booked.length>=c.cap?'Full':c.cap-c.booked.length+' open'}</span></div>
+    <h2 style="margin:10px 0 0;font-size:19px">${c.name}</h2><div class="muted">${c.coach}</div>
+    <div class="meter"><div style="width:${c.booked.length/c.cap*100}%"></div></div>
+    <div class="between"><span class="muted">${c.booked.length} of ${c.cap} booked</span><button class="btn sm" data-act="roster" data-id="${c.id}">Manage</button></div></article>`).join('')}</div>`;
+}};
+
+function rows(){
+  const list=db.members.filter(m=>(filter==='All'||status(m)===filter)&&(m.name+' '+m.email).toLowerCase().includes(q.toLowerCase()));
+  return list.map(m=>`<tr><td><div class="who">${avatar(m)}<div><b>${esc(m.name)}</b><div class="muted">${esc(m.email)}</div></div></div></td><td>${m.plan}</td><td>${nice(m.expires)}</td><td><span class="tag ${status(m)}">${status(m)}</span></td><td style="text-align:right"><button class="btn sm" data-act="edit" data-id="${m.id}">Edit</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">No members match.</td></tr>';
+}
+
+function render(){
+  $('#nav').innerHTML=[['overview','◧','Overview'],['members','☺','Members'],['classes','▦','Classes']].map(([k,i,l])=>`<button class="${tab===k?'on':''}" data-act="tab" data-id="${k}"><span>${i}</span>${l}</button>`).join('');
+  $('#title').textContent={overview:'Overview',members:'Members',classes:'Class bookings'}[tab];
+  $('#sub').textContent=today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  $('#view').innerHTML=views[tab]();
+}
+
+function editor(id){
+  const m=id?member(id):{name:'',email:'',plan:'Plus',expires:after(30)};
+  $('#dlg').innerHTML=`<form id="form" data-id="${id||''}"><h2>${id?'Edit member':'New member'}</h2>
+  <label>Full name<input name="name" required pattern=".*\\S.*" value="${esc(m.name)}"></label>
+  <label>Email<input name="email" type="email" required value="${esc(m.email)}"></label>
+  <label>Plan<select name="plan">${Object.entries(PLANS).map(([p,v])=>`<option value="${p}" ${p===m.plan?'selected':''}>${p} — $${v}/mo</option>`).join('')}</select></label>
+  <label>Membership expires<input name="expires" type="date" required value="${m.expires}"></label>
+  <div class="actions">${id?`<button type="button" class="btn danger" data-act="remove" data-id="${id}" style="margin-right:auto">Delete</button>`:''}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary">Save</button></div></form>`;
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+
+function roster(id){
+  const c=db.classes.find(x=>x.id===id);
+  const free=db.members.filter(m=>!c.booked.includes(m.id)&&status(m)!=='Expired').sort((a,b)=>a.name.localeCompare(b.name));
+  const full=c.booked.length>=c.cap;
+  $('#dlg').innerHTML=`<h2 style="margin:0">${c.name}</h2><div class="muted">${DAYS[c.day]} ${c.time} · ${c.coach} · ${c.booked.length}/${c.cap}</div>
+  <div class="tools" style="margin:14px 0 6px"><select id="pick" style="flex:1" ${full?'disabled':''} aria-label="Member to book">${free.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select><button class="btn primary" data-act="book" data-id="${id}" ${full||!free.length?'disabled style="opacity:.5"':''}>${full?'Class full':'Book'}</button></div>
+  <div style="max-height:40vh;overflow:auto">${c.booked.map(i=>{const m=member(i);return `<div class="row">${avatar(m)}<div class="grow">${esc(m.name)}</div><button class="btn sm danger" data-act="cancel" data-id="${id}" data-member="${i}">Cancel</button></div>`}).join('')||'<p class="muted" style="padding:12px 0">No bookings yet.</p>'}</div>
+  <div class="actions"><button class="btn" data-act="close">Done</button></div>`;
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+
+const commit=msg=>{save();render();toast(msg)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b)return;
+  const {act,id}=b.dataset, n=+id;
+  if(act==='tab'){tab=id;render()}
+  else if(act==='day'){day=n;render()}
+  else if(act==='edit')editor(n);
+  else if(act==='roster')roster(n);
+  else if(act==='close')$('#dlg').close();
+  else if(act==='renew'){const m=member(n);const from=m.expires>iso(today)?new Date(m.expires+'T00:00'):new Date(today);from.setDate(from.getDate()+30);m.expires=iso(from);commit(m.name+' renewed')}
+  else if(act==='remove'){
+    if(!confirm('Delete '+member(n).name+' and their bookings?'))return;
+    db.members=db.members.filter(m=>m.id!==n);
+    db.classes.forEach(c=>c.booked=c.booked.filter(i=>i!==n));
+    $('#dlg').close();commit('Member deleted');
+  }
+  else if(act==='book'){
+    const c=db.classes.find(x=>x.id===n), m=+$('#pick').value;
+    if(m&&c.booked.length<c.cap&&!c.booked.includes(m)){c.booked.push(m);commit('Spot booked');roster(n)}
+  }
+  else if(act==='cancel'){
+    const c=db.classes.find(x=>x.id===n);
+    c.booked=c.booked.filter(i=>i!==+b.dataset.member);commit('Booking cancelled');roster(n);
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value;$('#rows').innerHTML=rows()}
+  if(e.target.id==='filter'){filter=e.target.value;$('#rows').innerHTML=rows()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const id=+e.target.dataset.id, data=Object.fromEntries(new FormData(e.target));
+  data.name=data.name.trim();
+  if(id)Object.assign(member(id),data);
+  else db.members.unshift({id:Math.max(0,...db.members.map(m=>m.id))+1,...data});
+  $('#dlg').close();commit(id?'Member updated':'Member added');
+});
+render();
+</script>
+</body>
+</html>

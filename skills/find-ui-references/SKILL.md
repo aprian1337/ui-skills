@@ -11,13 +11,17 @@ A reference is useful when you can say what it does and build that. "Clean like 
 
 ## 1. Pick what to look for
 
+**Start with the user.** If they have not named any reference, ask once: which sites or apps should this feel like, and what do they like about them? Take links, screenshots or a plain description. What they name leads, even if you would have chosen something else.
+
+If they have none, or cannot answer, search the internet yourself. Search for the need, not for the style: "clinic booking app case study" finds products, "modern clean website" finds templates. Tell the user which ones you picked and why, so they can object early.
+
 Split the job into questions, and find a reference for each:
 
 - **The page or screen:** who presents this kind of product best?
 - **The core interaction:** who solved this exact task? It may be in another industry.
 - **The world:** what do people in this field already recognize?
 
-Two to four products in total. More than that averages out, which is how generic design happens. Give each one a job, such as "Descript for the editor, Rive for the landing page", so they never compete for the same decision.
+Two to four products in total. More than that averages out, which is how generic design happens. Give each one a job, such as "one for the booking flow, one for the landing page", so they never compete for the same decision.
 
 Prefer shipped products over concept shots. Dribbble is good for a color or a composition, but nobody has used those screens, so do not take UX from it. Do not use templates, UI kits or "50 best landing pages" lists as the source; open the products they mention.
 
@@ -35,7 +39,9 @@ Work down this list until you have evidence:
 2. **Open it in a browser tool** if you have one, and use it: hover, scroll, open menus, make it narrow. Apps behind a login need this, or the user's own screenshots.
 3. **Read about it.** Search for the company's design blog, case studies (Codrops, Apple's "Behind the Design"), published `DESIGN.md` breakdowns, help pages and changelogs with screenshots. Help pages explain interactions better than marketing pages do.
 
-If a site is blocked or shows a bot check, move down the list. Do not work around the block. Never describe a site from memory as if you had looked at it: products change, and memory is where the average comes from.
+If a site is blocked or shows a bot check, move down the list. Reading a page with a search or fetch tool you are allowed to use is fine; disguising a browser or getting past a check is not. Never describe a site from memory as if you had looked at it: products change, and memory is where the average comes from.
+
+**If you never got to see a reference**, you know its behavior but not its proportions. Say so in `DESIGN.md`, take only what the text states, set the sizes yourself from the craft guide, and ask the user for a screenshot when they are around. Do not present your own numbers as measured.
 
 **Look at the screenshots.** The numbers tell you what, only the picture tells you why.
 

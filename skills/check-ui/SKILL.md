@@ -53,9 +53,11 @@ Open the screenshots, phone first. Then put your page next to the reference:
 node <this skill>/scripts/side-by-side.mjs .ui/references/<site>/desktop-1.png .ui/shots/<page>/1440-light-1.png
 ```
 
+Without a picture of the reference, skip this comparison, say so in the report, and be stricter with the questions below.
+
 Answer in writing, with what you see and not what you intended:
 
-1. What do I notice first? Is it what the visitor came for?
+1. What do I notice first? Is it what the visitor came for, and is the main action visible without scrolling at 1440 x 900 and on a phone?
 2. Cover the logo. What does this product do, and for whom?
 3. Where does the reference look more confident? Compare size of type, area of images, empty space and number of things on screen.
 4. Which section would nobody miss?

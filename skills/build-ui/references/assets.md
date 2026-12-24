@@ -20,5 +20,7 @@ The best picture is the product's own output. Use the sources below for what the
 - One icon set, one weight, sized to the text beside it. If a word is clearer, use the word.
 - Draw simple figures and diagrams as SVG when they explain something. Do not fill gaps with blobs, orbs or abstract 3D.
 - Save photos as AVIF or WebP at the size shown (twice that for sharp screens), with width and height set, and load the ones below the fold lazily.
+- If the network blocks font or photo sites, the `@fontsource-variable/*` packages on npm usually still work. For pictures, draw or render something yourself before settling for none.
+- For a single-file page, inline fonts as base64 WOFF2 (only the subsets you use) and pictures as SVG or small WebP.
 - Download files into the project. Do not link to someone else's server.
 - Never use another company's logo, screenshot or illustration as decoration.

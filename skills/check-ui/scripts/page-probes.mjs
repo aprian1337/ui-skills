@@ -197,7 +197,7 @@ export function layout({ phone }) {
 /** Structure and names. Width does not matter much here. */
 export function semantics() {
   const ui = window.__ui;
-  const out = { unnamed: [], inert: [], headings: [], fonts: [], lang: document.documentElement.lang };
+  const out = { unnamed: [], inert: [], unresolved: [], headings: [], fonts: [], lang: document.documentElement.lang };
   for (const el of document.querySelectorAll("a, button, input:not([type=hidden]), select, textarea")) {
     if (!ui.shown(el)) continue;
     const labelled = (el.getAttribute("aria-labelledby") ?? "").split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join("");
@@ -209,11 +209,11 @@ export function semantics() {
       const href = el.getAttribute("href");
       if (href === "#" || href === "" || href?.startsWith("javascript:")) out.inert.push(ui.name(el));
       else if (href?.startsWith("#") && href.length > 1 && !document.getElementById(decodeURIComponent(href.slice(1))) && href !== "#top") {
-        out.inert.push(`${ui.name(el)} points to ${href}, which does not exist`);
+        out.unresolved.push({ href, text: `${ui.name(el)} points to ${href}, which does not exist` });
       }
     }
   }
-  const headings = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")].filter(ui.shown);
+  const headings = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")].filter((h) => h.getClientRects().length); // Hidden visually still counts.
   const h1 = headings.filter((h) => h.tagName === "H1").length;
   if (h1 !== 1) out.headings.push(`${h1} h1 elements, expected 1`);
   headings.forEach((h, i) => {
@@ -239,6 +239,31 @@ export function semantics() {
   }
   probe.remove();
   return out;
+}
+
+/** Does following this in-page link do anything? Single-page apps route on the hash. */
+export async function followHash(href) {
+  const state = () => `${document.body.innerText}|${document.querySelectorAll("[aria-current], [aria-selected=true], .active").length}|${scrollY}`;
+  const link = [...document.querySelectorAll("a[href]")].find((a) => a.getAttribute("href") === href);
+  if (!link) return true; // An earlier link already changed the view.
+  let handled = false;
+  const watch = new MutationObserver(() => (handled = true));
+  watch.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  const before = state();
+  link.click();
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  watch.disconnect();
+  return handled || state() !== before;
+}
+
+/** Is there a clear action on the first screen? */
+export function firstAction() {
+  const ui = window.__ui;
+  return [...document.querySelectorAll("a[href], button, input, textarea, select")].some((el) => {
+    const b = el.getBoundingClientRect();
+    if (!ui.shown(el) || b.top < 0 || b.bottom > innerHeight || b.height < 28) return false;
+    return /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || ui.rgba(getComputedStyle(el).backgroundColor)[3] > 0.5 || getComputedStyle(el).backgroundImage !== "none";
+  });
 }
 
 /** Text that exists but a reader would never see after the page has been scrolled through. */
@@ -318,7 +343,9 @@ export function tells() {
       const b = styles.get(h);
       const text = part.textContent.trim();
       if (!a || !text || text === h.textContent.trim() || text.length < 2) continue;
-      if (a.color !== b.color || a.fontStyle !== b.fontStyle) {
+      // A quieter gray for a date or a count is ordinary hierarchy; a vivid color is decoration.
+      const vividPart = a.color !== b.color && ui.hsl(ui.rgba(a.color))[1] > 0.3;
+      if (vividPart || a.fontStyle !== b.fontStyle) {
         tell("accent-word", "One headline word has another color or is in italics. Let the whole sentence carry the emphasis.", ui.name(h));
         break;
       }
@@ -401,7 +428,7 @@ export function tells() {
 
   const lines = all.filter((el) => {
     const s = styles.get(el);
-    return el.getBoundingClientRect().width > 200 && ["Top", "Bottom", "Left", "Right"].some((side) => s[`border${side}Width`] === "1px" && ui.rgba(s[`border${side}Color`])[3] > 0);
+    return el.getBoundingClientRect().width > 200 && ["Top", "Bottom", "Left", "Right"].every((side) => s[`border${side}Width`] === "1px" && ui.rgba(s[`border${side}Color`])[3] > 0);
   });
   const texts = all.filter((el) => /^(H[1-6]|P|LI)$/.test(el.tagName)).length;
   if (lines.length > 14 && lines.length > texts * 0.6) tell("hairlines", "Thin borders around nearly everything. Separate with space first.", `${lines.length} bordered blocks`);
